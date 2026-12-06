@@ -1,0 +1,126 @@
+{
+  "model": "living-garden",
+  "step_seconds": 900,
+  "environment": {
+    "schema": 1,
+    "model": "synthetic-garden-environment",
+    "site": {
+      "latitude_deg": 52,
+      "longitude_deg": 0
+    },
+    "grid": {
+      "columns": 2,
+      "rows": 1,
+      "width_m": 2
+    },
+    "capacity_m": [
+      0.015,
+      0.015
+    ],
+    "initial_water_m": [
+      0.002,
+      0.002
+    ],
+    "forcing": [
+      {
+        "start": 1718928000,
+        "end": 1718929800,
+        "direct_normal_ppfd": 600,
+        "diffuse_horizontal_ppfd": 100,
+        "rain_m": 0.001,
+        "wind_east_m_s": 1,
+        "wind_north_m_s": -0.5
+      }
+    ]
+  },
+  "leaf_response": {
+    "quantum_yield_mol_co2_per_mol_photons": 0.04,
+    "gross_capacity_umol_co2_m2_s": 18,
+    "curvature": 0.75,
+    "dark_respiration_umol_co2_m2_s": 1
+  },
+  "leaf_m2_per_mol_structural_c": 0.6,
+  "water_m3_per_mol_gross_c": 0.012,
+  "growth_fraction": 0.65,
+  "plants": [
+    {
+      "id": 1,
+      "form": "bean",
+      "east_m": 1,
+      "north_m": 1,
+      "height_m": 1.4,
+      "structural_mol_c": 1,
+      "reserve_mol_c": 0.12
+    },
+    {
+      "id": 2,
+      "form": "bean",
+      "east_m": 3,
+      "north_m": 1,
+      "height_m": 1.2,
+      "structural_mol_c": 1,
+      "reserve_mol_c": 0.12
+    }
+  ],
+  "events": [],
+  "pollination": {
+    "model": "flower-exposure",
+    "taxon": "Passiflora edulis f. flavicarpa",
+    "provenance": "Synthetic timing, positions, generic plant architecture and disjoint flower batches for the manual pollination assay. Generic plant carbon, light and water fluxes have no role in the assay prediction.",
+    "hand_calibration": {
+      "provenance": "Siqueira et al. 2009, Table 1, Juazeiro, rainy period. Area A manual self 0/30, manual cross 44/60. Area B manual cross 38/60. DOI 10.1590/S0100-29452009000100003.",
+      "self_pollination": {
+        "fruits": 0,
+        "flowers": 30
+      },
+      "cross_pollination": {
+        "fruits": 82,
+        "flowers": 120
+      }
+    },
+    "cohorts": [
+      {
+        "id": 1,
+        "recipient": 1,
+        "flowers": 20,
+        "at": 1718928300,
+        "receptive": {
+          "start": 1718928000,
+          "end": 1718929800
+        },
+        "exposure": {
+          "method": "hand",
+          "pollen": {
+            "donor": 1,
+            "shedding": {
+              "start": 1718928000,
+              "end": 1718929800
+            },
+            "compatibility": "uncharacterized"
+          }
+        }
+      },
+      {
+        "id": 2,
+        "recipient": 1,
+        "flowers": 20,
+        "at": 1718928300,
+        "receptive": {
+          "start": 1718928000,
+          "end": 1718929800
+        },
+        "exposure": {
+          "method": "hand",
+          "pollen": {
+            "donor": 2,
+            "shedding": {
+              "start": 1718928000,
+              "end": 1718929800
+            },
+            "compatibility": "uncharacterized"
+          }
+        }
+      }
+    ]
+  }
+}

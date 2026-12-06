@@ -1,0 +1,6 @@
+{
+  "source": "Ribeiro et al. (2015), Curvelo harvest, Tables 1, 2 and 4. https://doi.org/10.1590/0100-67622015000200015",
+  "tissue_basis": "inferred",
+  "reserve_basis": "assumed",
+  "partition_note": "Zero-reserve scenario. Assign all estimated tissue C to structural pools, including bark and branches in wood. Bark uses the mean of that tree's three aboveground carbon percentages. Root mass was estimated from cores through 0.80 m. The harvest did not identify a mobilizable reserve."
+}

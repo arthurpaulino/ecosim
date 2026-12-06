@@ -1,0 +1,9 @@
+treatment,taxon,survival_pct,se_pct
+islands,Erythrina poeppigiana,90.5,6.3
+islands,Inga edulis,95.4,2.3
+islands,Terminalia amazonia,81.6,16.7
+islands,Vochysia guatemalensis,77.0,16.2
+plantation,Erythrina poeppigiana,97.6,0.5
+plantation,Inga edulis,97.2,0.8
+plantation,Terminalia amazonia,90.5,3.8
+plantation,Vochysia guatemalensis,96.0,3.4

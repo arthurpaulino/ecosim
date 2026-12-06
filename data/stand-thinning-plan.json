@@ -1,0 +1,4 @@
+[
+  {"at":1718973900,"sequence":1,"action":{"kind":"thin_stems","plant":1,"stems":12,"fate":"export_whole_plants"}},
+  {"at":1718973900,"sequence":2,"action":{"kind":"thin_stems","plant":2,"stems":8,"fate":"leave_on_site"}}
+]

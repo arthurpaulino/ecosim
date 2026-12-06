@@ -1,0 +1,7 @@
+plant_id,stock_id,tag,taxon,east_m,north_m,height_m,dbh_cm,dbh_height_m
+1,1,A1,Cariniana legalis,,,21.5,51.4,1.30
+2,2,A2,Cariniana legalis,,,23.1,62.4,1.30
+3,3,A3,Cariniana legalis,,,22.6,53.4,1.30
+4,4,A4,Cariniana legalis,,,20.6,52.6,1.30
+5,5,A5,Cariniana legalis,,,18.9,32.7,1.30
+6,6,A6,Cariniana legalis,,,22.9,59.9,1.30

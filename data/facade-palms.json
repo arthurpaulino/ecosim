@@ -1,0 +1,168 @@
+{
+  "model": "living-garden",
+  "step_seconds": 900,
+  "environment": {
+    "schema": 1,
+    "model": "synthetic-garden-environment",
+    "site": {
+      "latitude_deg": -15,
+      "longitude_deg": -39
+    },
+    "grid": {
+      "columns": 1,
+      "rows": 1,
+      "width_m": 40
+    },
+    "capacity_m": [
+      0.03
+    ],
+    "initial_water_m": [
+      0.01
+    ],
+    "forcing": [
+      {
+        "start": 1718985600,
+        "end": 1718992800,
+        "direct_normal_ppfd": 450,
+        "diffuse_horizontal_ppfd": 100,
+        "rain_m": 0,
+        "wind_east_m_s": 0,
+        "wind_north_m_s": 0
+      },
+      {
+        "start": 1718992800,
+        "end": 1719000000,
+        "direct_normal_ppfd": 0,
+        "diffuse_horizontal_ppfd": 160,
+        "rain_m": 0,
+        "wind_east_m_s": 0,
+        "wind_north_m_s": 0
+      }
+    ],
+    "geometry": {
+      "model": "site-beam-visibility",
+      "provenance": "Illustrative west facade in a level 40 m square. Dimensions, weather, planting positions and stocks are synthetic.",
+      "buildings": [
+        {
+          "min_enu_m": [
+            0,
+            -5,
+            0
+          ],
+          "max_enu_m": [
+            4,
+            45,
+            9
+          ]
+        }
+      ]
+    }
+  },
+  "leaf_response": {
+    "quantum_yield_mol_co2_per_mol_photons": 0.04,
+    "gross_capacity_umol_co2_m2_s": 18,
+    "curvature": 0.75,
+    "dark_respiration_umol_co2_m2_s": 1
+  },
+  "leaf_m2_per_mol_structural_c": 0.6,
+  "water_m3_per_mol_gross_c": 0.012,
+  "growth_fraction": 0,
+  "plants": [
+    {
+      "id": 1,
+      "form": "palm",
+      "east_m": 4.5,
+      "north_m": 20,
+      "height_m": 1,
+      "structural_mol_c": 1,
+      "reserve_mol_c": 0.12,
+      "leaf_profile": 1
+    },
+    {
+      "id": 2,
+      "form": "palm",
+      "east_m": 4.5,
+      "north_m": 20,
+      "height_m": 1,
+      "structural_mol_c": 1,
+      "reserve_mol_c": 0.12,
+      "leaf_profile": 2
+    },
+    {
+      "id": 3,
+      "form": "palm",
+      "east_m": 8,
+      "north_m": 20,
+      "height_m": 1,
+      "structural_mol_c": 1,
+      "reserve_mol_c": 0.12,
+      "leaf_profile": 1
+    },
+    {
+      "id": 4,
+      "form": "palm",
+      "east_m": 8,
+      "north_m": 20,
+      "height_m": 1,
+      "structural_mol_c": 1,
+      "reserve_mol_c": 0.12,
+      "leaf_profile": 2
+    },
+    {
+      "id": 5,
+      "form": "palm",
+      "east_m": 30,
+      "north_m": 20,
+      "height_m": 1,
+      "structural_mol_c": 1,
+      "reserve_mol_c": 0.12,
+      "leaf_profile": 1
+    },
+    {
+      "id": 6,
+      "form": "palm",
+      "east_m": 30,
+      "north_m": 20,
+      "height_m": 1,
+      "structural_mol_c": 1,
+      "reserve_mol_c": 0.12,
+      "leaf_profile": 2
+    }
+  ],
+  "events": [],
+  "point_leaf_sky": {
+    "model": "point-leaf-sky",
+    "azimuth_sectors": 32,
+    "elevation_bands": 8
+  },
+  "direct_leaf_profiles": [
+    {
+      "id": 1,
+      "taxon": "Euterpe edulis",
+      "form": "palm",
+      "source": "https://doi.org/10.1007/s11099-014-0038-5",
+      "study_support": "Day 110 understory treatment, irrigated juvenile leaflets, Lavinsky et al. Table 2 mean of eight. Fixed acclimation history. Chamber fit from 0 to 600 µmol photons m⁻² s⁻¹.",
+      "basis": "published",
+      "response": {
+        "model": "exponential-leaf-light",
+        "quantum_yield_mol_co2_per_mol_photons": 0.05,
+        "gross_capacity_umol_co2_m2_s": 4.03,
+        "dark_respiration_umol_co2_m2_s": 0.34
+      }
+    },
+    {
+      "id": 2,
+      "taxon": "Euterpe edulis",
+      "form": "palm",
+      "source": "https://doi.org/10.1007/s11099-014-0038-5",
+      "study_support": "Day 110 gap treatment, irrigated juvenile leaflets, Lavinsky et al. Table 2 mean of eight. Fixed acclimation history. Chamber fit from 0 to 600 µmol photons m⁻² s⁻¹.",
+      "basis": "published",
+      "response": {
+        "model": "exponential-leaf-light",
+        "quantum_yield_mol_co2_per_mol_photons": 0.06,
+        "gross_capacity_umol_co2_m2_s": 4.37,
+        "dark_respiration_umol_co2_m2_s": 0.52
+      }
+    }
+  ]
+}

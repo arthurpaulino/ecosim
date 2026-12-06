@@ -1,0 +1,219 @@
+{
+  "model": "living-garden",
+  "step_seconds": 900,
+  "environment": {
+    "schema": 1,
+    "model": "synthetic-garden-environment",
+    "site": {
+      "latitude_deg": 51.37,
+      "longitude_deg": -0.09
+    },
+    "grid": {
+      "columns": 6,
+      "rows": 1,
+      "width_m": 32
+    },
+    "capacity_m": [
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03
+    ],
+    "initial_water_m": [
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02
+    ],
+    "forcing": [
+      {
+        "start": 1760356800,
+        "end": 1760443200,
+        "direct_normal_ppfd": 500,
+        "diffuse_horizontal_ppfd": 120,
+        "rain_m": 0,
+        "wind_east_m_s": 0,
+        "wind_north_m_s": 0
+      }
+    ],
+    "geometry": {
+      "model": "site-beam-visibility",
+      "provenance": "Illustrative west-facing-site geometry. Stems spaced 32 m apart on a constructed transect. The east faces of idealized buildings lie 3 m west of T1 and 4 m west of T2 per the Croydon schedule. Wall bearings, heights, weather, soil and carbon stocks are assumed.",
+      "buildings": [
+        {
+          "min_enu_m": [
+            11,
+            6,
+            0
+          ],
+          "max_enu_m": [
+            13,
+            26,
+            20
+          ]
+        },
+        {
+          "min_enu_m": [
+            42,
+            6,
+            0
+          ],
+          "max_enu_m": [
+            44,
+            26,
+            20
+          ]
+        }
+      ]
+    }
+  },
+  "leaf_response": {
+    "quantum_yield_mol_co2_per_mol_photons": 0.04,
+    "gross_capacity_umol_co2_m2_s": 18,
+    "curvature": 0.75,
+    "dark_respiration_umol_co2_m2_s": 1
+  },
+  "water_m3_per_mol_gross_c": 0.012,
+  "growth_fraction": 0.65,
+  "plants": [
+    {
+      "id": 1,
+      "form": "tree",
+      "east_m": 16,
+      "north_m": 16,
+      "height_m": 17,
+      "structural_mol_c": 128,
+      "reserve_mol_c": 0.12,
+      "crown_survey": {
+        "taxon": "Platanus × hispanica",
+        "source": "Tetra Tech, City Link Building, Croydon, 13 Oct 2025, Appendix B T1",
+        "north_m": 8,
+        "east_m": 9,
+        "south_m": 6,
+        "west_m": 4,
+        "clearance_m": 5
+      }
+    },
+    {
+      "id": 2,
+      "form": "tree",
+      "east_m": 48,
+      "north_m": 16,
+      "height_m": 16,
+      "structural_mol_c": 128,
+      "reserve_mol_c": 0.12,
+      "crown_survey": {
+        "taxon": "Platanus × hispanica",
+        "source": "Tetra Tech, City Link Building, Croydon, 13 Oct 2025, Appendix B T2",
+        "north_m": 2,
+        "east_m": 6,
+        "south_m": 4,
+        "west_m": 4,
+        "clearance_m": 5
+      }
+    },
+    {
+      "id": 3,
+      "form": "tree",
+      "east_m": 80,
+      "north_m": 16,
+      "height_m": 16,
+      "structural_mol_c": 128,
+      "reserve_mol_c": 0.12,
+      "crown_survey": {
+        "taxon": "Platanus × hispanica",
+        "source": "Tetra Tech, City Link Building, Croydon, 13 Oct 2025, Appendix B T3",
+        "north_m": 2,
+        "east_m": 5,
+        "south_m": 4,
+        "west_m": 2,
+        "clearance_m": 5
+      }
+    },
+    {
+      "id": 4,
+      "form": "tree",
+      "east_m": 112,
+      "north_m": 16,
+      "height_m": 14,
+      "structural_mol_c": 128,
+      "reserve_mol_c": 0.12,
+      "crown_survey": {
+        "taxon": "Platanus × hispanica",
+        "source": "Tetra Tech, City Link Building, Croydon, 13 Oct 2025, Appendix B T4",
+        "north_m": 8,
+        "east_m": 8,
+        "south_m": 8,
+        "west_m": 8,
+        "clearance_m": 3
+      }
+    },
+    {
+      "id": 5,
+      "form": "tree",
+      "east_m": 144,
+      "north_m": 16,
+      "height_m": 16,
+      "structural_mol_c": 128,
+      "reserve_mol_c": 0.12,
+      "crown_survey": {
+        "taxon": "Platanus × hispanica",
+        "source": "Tetra Tech, City Link Building, Croydon, 13 Oct 2025, Appendix B T5",
+        "north_m": 5,
+        "east_m": 5,
+        "south_m": 7,
+        "west_m": 6,
+        "clearance_m": 2
+      }
+    },
+    {
+      "id": 6,
+      "form": "tree",
+      "east_m": 176,
+      "north_m": 16,
+      "height_m": 11,
+      "structural_mol_c": 128,
+      "reserve_mol_c": 0.12,
+      "crown_survey": {
+        "taxon": "Platanus × hispanica",
+        "source": "Tetra Tech, City Link Building, Croydon, 13 Oct 2025, Appendix B T6",
+        "north_m": 4,
+        "east_m": 5,
+        "south_m": 4,
+        "west_m": 5,
+        "clearance_m": 2
+      }
+    }
+  ],
+  "events": [],
+  "organ_allocation": {
+    "initial": {
+      "leaf_fraction": 0.25,
+      "root_fraction": 0.25
+    },
+    "growth": {
+      "leaf_fraction": 0.25,
+      "root_fraction": 0.5
+    },
+    "leaf_m2_per_mol_leaf_c": 2,
+    "one_sided_leaf_m2_per_crown_m2": 2,
+    "wood_maintenance_per_day": 0.02,
+    "root_maintenance_per_day": 0.04,
+    "construction_yield": 0.75
+  },
+  "crown_light": {
+    "model": "crown-light-grid",
+    "grid": {
+      "columns": 96,
+      "rows": 16,
+      "width_m": 2
+    },
+    "extinction": 1,
+    "boundary": "confine_foliage_to_plot",
+    "provenance": "Experimental uniform leaf area in each surveyed bounding rectangle at tree-top height. Four measured crown reaches and crown clearance, with synthetic leaf area and extinction. Observed clearance is available for inspection."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "format": "paired-rain-management",
+  "scenario": "../physical-roots.json",
+  "scenario_sha256": "e969f9c476907d5b6f26e689b2e565365a19dc11cadfb90f12f203092d9a0ec3",
+  "fork_utc_s": 1719014400,
+  "observe_utc_s": [
+    1719014400,
+    1719100800,
+    1719532800
+  ],
+  "draws": [
+    {
+      "id": "half-rain",
+      "rainfall_multiplier": 0.5
+    },
+    {
+      "id": "fixture-rain",
+      "rainfall_multiplier": 1
+    },
+    {
+      "id": "double-rain",
+      "rainfall_multiplier": 2
+    }
+  ],
+  "additional_events": [
+    {
+      "at": 1719015300,
+      "sequence": 100,
+      "action": {
+        "kind": "irrigate_area",
+        "area": 1,
+        "volume_m3": 0.025
+      }
+    }
+  ],
+  "water_tolerance_m3": 1e-12,
+  "carbon_tolerance_mol_c": 1e-10
+}

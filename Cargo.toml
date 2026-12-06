@@ -1,0 +1,12 @@
+[workspace]
+members = ["crates/engine", "crates/cli", "crates/godot_bridge", "crates/ext_drought_stress"]
+default-members = ["crates/engine", "crates/cli", "crates/ext_drought_stress"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.98.1"
+version = "0.1.0"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/arthurpaulino/ecosim"
+homepage = "https://github.com/arthurpaulino/ecosim"

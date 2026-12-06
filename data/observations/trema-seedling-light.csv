@@ -1,0 +1,3 @@
+regime,n,quantum_yield,quantum_yield_se,compensation_ppfd,compensation_ppfd_se,dark_net_umol_m2_s,dark_net_se
+low,3,0.044,0.004,5,1,-0.19,0.03
+high,3,0.031,0.009,28,5,-0.9,0.4

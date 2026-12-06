@@ -1,0 +1,19 @@
+{
+  "protocol": "planting-plan",
+  "plantings": [
+    {
+      "at": 1704078000,
+      "template": 1,
+      "east_m": 25,
+      "north_m": 35,
+      "action": {
+        "kind": "transplant",
+        "record": {
+          "source": "Synthetic restoration planting sheet",
+          "tag": "west-001",
+          "taxon": "Synthetic broadleaf class"
+        }
+      }
+    }
+  ]
+}

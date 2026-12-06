@@ -1,0 +1,70 @@
+[
+  {
+    "at": 1718972100,
+    "sequence": 10,
+    "action": {
+      "kind": "sow",
+      "lot": 42,
+      "form": "tree",
+      "east_m": 0.5,
+      "north_m": 0.5,
+      "count": 20,
+      "mol_c_per_seed": 0.001,
+      "leaf_profile": 1
+    }
+  },
+  {
+    "at": 1718973000,
+    "sequence": 21,
+    "action": {
+      "kind": "disperse",
+      "pulse": {
+        "source_lot": 42,
+        "count": 20,
+        "seed": 381,
+        "provenance": "Synthetic transport test. Four equal-weight parts place one quarter outside the plot.",
+        "landings": [
+          {
+            "lot": 51,
+            "east_offset_m": 0,
+            "north_offset_m": 0,
+            "weight": 1
+          },
+          {
+            "lot": 52,
+            "east_offset_m": 1,
+            "north_offset_m": 0,
+            "weight": 2
+          },
+          {
+            "lot": 53,
+            "east_offset_m": -1,
+            "north_offset_m": 0,
+            "weight": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "at": 1718973900,
+    "sequence": 20,
+    "action": {
+      "kind": "establish",
+      "lot": 52,
+      "seedling": {
+        "id": 3,
+        "height_m": 0.025,
+        "structural_mol_c": 0.0007,
+        "roots": [
+          {
+            "east_cells": 0,
+            "north_cells": 0,
+            "layer": 0,
+            "parts": 1
+          }
+        ]
+      }
+    }
+  }
+]

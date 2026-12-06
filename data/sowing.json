@@ -1,0 +1,20 @@
+[
+  {
+    "at": 1718972100,
+    "sequence": 10,
+    "action": {
+      "kind": "sow",
+      "lot": 42,
+      "form": "bean",
+      "east_m": 0.5,
+      "north_m": 0.5,
+      "count": 20,
+      "mol_c_per_seed": 0.001
+    }
+  },
+  {
+    "at": 1718973900,
+    "sequence": 11,
+    "action": { "kind": "collect_seeds", "lot": 42, "count": 3 }
+  }
+]

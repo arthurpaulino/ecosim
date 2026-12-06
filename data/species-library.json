@@ -1,0 +1,3048 @@
+{
+  "model": "species-library",
+  "version": "1.0.0",
+  "growth_pace_disclaimer": "Library parameters bound mature size, leaf gas-exchange endpoints, and life-history traits with explicit uncertainty and evidence tiers. They do NOT set site growth pace: individual-tree growth requires local remeasurement calibration and cohort stands require a fitted regional fertility rating.",
+  "entries": [
+    {
+      "id": "trema-micranthum",
+      "taxon": "Trema micranthum (L.) Blume",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:1018059-2",
+      "common_name": "Candiúba / Jamaican nettletree",
+      "form": "tree",
+      "flagships": [
+        "courtyard",
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: seedling leaf endpoints and monograph size bounds do not predict field diameter growth without local tree calibration.",
+      "parameters": {
+        "quantum_yield_mol_mol": {
+          "value": 0.049,
+          "units": "mol CO2 mol-1 photons",
+          "uncertainty": {
+            "kind": "standard_error",
+            "se": 0.005,
+            "sample_size": 5
+          },
+          "method": "gas_exchange_light_curve",
+          "evidence_tier": "measured_study",
+          "source": "Calzavara et al. (2019), DOI 10.32615/ps.2019.061, Table 2 (Londrina irrigated seedlings, 40% outdoor PPFD)"
+        },
+        "dark_respiration_umol_m2_s": {
+          "value": 0.863,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "standard_error",
+            "se": 0.074,
+            "sample_size": 5
+          },
+          "method": "gas_exchange_light_curve",
+          "evidence_tier": "measured_study",
+          "source": "Calzavara et al. (2019), DOI 10.32615/ps.2019.061, Table 2"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 11.36,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "range",
+            "low": 10,
+            "high": 12.8,
+            "basis": "Propagated ±1 SE endpoint projection from Calzavara et al. (2019) Table 2 at assumed curvature 0.75"
+          },
+          "method": "derived_from_endpoints",
+          "evidence_tier": "derived_from_endpoints",
+          "source": "Derived from Calzavara et al. (2019) Table 2 via seedling-leaf-endpoints (crates/engine/src/plant/profile.rs)"
+        },
+        "curvature": {
+          "value": 0.75,
+          "units": "dimensionless",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.6,
+            "high": 0.9,
+            "rationale": "Convexity parameter not measured in Calzavara et al. (2019); standard nonrectangular hyperbola range"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim assumed closure (seedling-leaf-endpoints (crates/engine/src/plant/profile.rs))"
+        },
+        "max_height_m": {
+          "value": 14,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 8,
+            "high": 15,
+            "basis": "Published mature height range for Atlantic Forest trees"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Lorenzi, Arvores Brasileiras (mature height 8-15 m)"
+        },
+        "wood_density_g_cm3": {
+          "value": 0.42,
+          "units": "g cm-3",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.42,
+            "high": 0.42,
+            "basis": "Single literature value; the source reports no dispersion or range for it"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Avendano-Yanez et al. (2019), Bot. Sci. 97(1), DOI 10.17129/botsci.2031, Table 1 and the text with Eq. 3 (OBS-08): wood density of Trema micrantha 0.42 g cm-3, which they take from Barcenas-Pazos & Ordonez-Candelaria (2008)",
+          "note": "Mexican literature value transferred to the Brazilian taxon as an assumption. It equals the 420 kg m-3 used in crates/cli/src/site_growth.rs. The earlier library value of 0.36 with range 0.28-0.44 is not in the source."
+        },
+        "max_leaf_area_m2": {
+          "value": 65,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 35,
+            "high": 100,
+            "rationale": "Allometric crown leaf-area ceiling chosen for Courtyard size floor; not directly measured"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Courtyard allometric closure (scripts/data/make-courtyard.mjs)"
+        },
+        "rooting_depth_m": {
+          "value": 2.5,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 1,
+            "high": 4,
+            "rationale": "Generic tree rooting depth prior; site soil depth overrides"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim site-knowledge tree default (crates/cli/src/site_knowledge.rs)"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.42,
+        "stem_wood_scale_mol_c": 1.85,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": 0,
+        "frost_kill_c": -3,
+        "nitrogen_fixer": false,
+        "phenology_habit": "evergreen",
+        "provenance": "allometric-growth template: stem_wood_scale_mol_c = 2.2 * (0.42 / 0.50) from Avendano-Yanez et al. (2019) wood density; subtropical pioneer frost bounds are guild defaults."
+      }
+    },
+    {
+      "id": "cariniana-estrellensis",
+      "taxon": "Cariniana estrellensis (Raddi) Kuntze",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:47516-2",
+      "common_name": "Jequitibá-branco",
+      "form": "tree",
+      "flagships": [
+        "courtyard",
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: seedling leaf endpoints and monograph size bounds do not predict field diameter growth without local tree calibration.",
+      "parameters": {
+        "quantum_yield_mol_mol": {
+          "value": 0.049,
+          "units": "mol CO2 mol-1 photons",
+          "uncertainty": {
+            "kind": "standard_error",
+            "se": 0.003,
+            "sample_size": 5
+          },
+          "method": "gas_exchange_light_curve",
+          "evidence_tier": "measured_study",
+          "source": "Calzavara et al. (2019), DOI 10.32615/ps.2019.061, Table 2"
+        },
+        "dark_respiration_umol_m2_s": {
+          "value": 0.177,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "standard_error",
+            "se": 0.034,
+            "sample_size": 5
+          },
+          "method": "gas_exchange_light_curve",
+          "evidence_tier": "measured_study",
+          "source": "Calzavara et al. (2019), DOI 10.32615/ps.2019.061, Table 2"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 6.36,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "range",
+            "low": 5.6,
+            "high": 7.2,
+            "basis": "Propagated ±1 SE endpoint projection from Calzavara et al. (2019) Table 2 at assumed curvature 0.75"
+          },
+          "method": "derived_from_endpoints",
+          "evidence_tier": "derived_from_endpoints",
+          "source": "Derived from Calzavara et al. (2019) Table 2 via seedling-leaf-endpoints (crates/engine/src/plant/profile.rs)"
+        },
+        "curvature": {
+          "value": 0.75,
+          "units": "dimensionless",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.6,
+            "high": 0.9,
+            "rationale": "Assumed hyperbola convexity"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim assumed closure (seedling-leaf-endpoints (crates/engine/src/plant/profile.rs))"
+        },
+        "max_height_m": {
+          "value": 28,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 20,
+            "high": 35,
+            "basis": "Published mature height range for Atlantic Forest canopy trees"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Carvalho, Especies Arboreas Brasileiras (mature height 20-35 m)"
+        },
+        "max_leaf_area_m2": {
+          "value": 140,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 80,
+            "high": 220,
+            "rationale": "Allometric crown leaf-area ceiling chosen for Courtyard size floor"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Courtyard allometric closure (scripts/data/make-courtyard.mjs)"
+        },
+        "rooting_depth_m": {
+          "value": 2.5,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 1.2,
+            "high": 4.5,
+            "rationale": "Generic canopy-tree rooting depth prior"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim site-knowledge tree default (crates/cli/src/site_knowledge.rs)"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.62,
+        "stem_wood_scale_mol_c": 2.73,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": -2,
+        "frost_kill_c": -6,
+        "nitrogen_fixer": false,
+        "phenology_habit": "evergreen",
+        "provenance": "allometric-growth template: Atlantic Forest late-secondary canopy wood-density & subtropical frost guild defaults."
+      }
+    },
+    {
+      "id": "cecropia-pachystachya",
+      "taxon": "Cecropia pachystachya Trécul",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:50908-2",
+      "common_name": "Embaúba-branca",
+      "form": "tree",
+      "flagships": [
+        "courtyard",
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: seedling leaf endpoints and monograph size bounds do not predict field diameter growth without local tree calibration.",
+      "parameters": {
+        "quantum_yield_mol_mol": {
+          "value": 0.065,
+          "units": "mol CO2 mol-1 photons",
+          "uncertainty": {
+            "kind": "standard_error",
+            "se": 0.003,
+            "sample_size": 5
+          },
+          "method": "gas_exchange_light_curve",
+          "evidence_tier": "measured_study",
+          "source": "Calzavara et al. (2019), DOI 10.32615/ps.2019.061, Table 2"
+        },
+        "dark_respiration_umol_m2_s": {
+          "value": 0.88,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "standard_error",
+            "se": 0.107,
+            "sample_size": 5
+          },
+          "method": "gas_exchange_light_curve",
+          "evidence_tier": "measured_study",
+          "source": "Calzavara et al. (2019), DOI 10.32615/ps.2019.061, Table 2"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 15.53,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "range",
+            "low": 13.4,
+            "high": 17.8,
+            "basis": "Propagated ±1 SE endpoint projection from Calzavara et al. (2019) Table 2 at assumed curvature 0.75"
+          },
+          "method": "derived_from_endpoints",
+          "evidence_tier": "derived_from_endpoints",
+          "source": "Derived from Calzavara et al. (2019) Table 2 via seedling-leaf-endpoints (crates/engine/src/plant/profile.rs)"
+        },
+        "curvature": {
+          "value": 0.75,
+          "units": "dimensionless",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.6,
+            "high": 0.9,
+            "rationale": "Assumed hyperbola convexity"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim assumed closure (seedling-leaf-endpoints (crates/engine/src/plant/profile.rs))"
+        },
+        "max_height_m": {
+          "value": 12,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 6,
+            "high": 14,
+            "basis": "Published mature height range"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Lorenzi, Arvores Brasileiras (mature height 6-14 m)"
+        },
+        "max_leaf_area_m2": {
+          "value": 45,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 25,
+            "high": 75,
+            "rationale": "Allometric crown leaf-area ceiling chosen for Courtyard size floor"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Courtyard allometric closure (scripts/data/make-courtyard.mjs)"
+        },
+        "rooting_depth_m": {
+          "value": 2,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.8,
+            "high": 3.5,
+            "rationale": "Shallow-to-moderate pioneer rooting depth prior"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim site-knowledge tree default (crates/cli/src/site_knowledge.rs)"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.34,
+        "stem_wood_scale_mol_c": 1.5,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": 0,
+        "frost_kill_c": -3,
+        "nitrogen_fixer": false,
+        "phenology_habit": "evergreen",
+        "provenance": "allometric-growth template: hollow-stem Neotropical pioneer wood-density & frost guild defaults."
+      }
+    },
+    {
+      "id": "cabralea-canjerana",
+      "taxon": "Cabralea canjerana (Vell.) Mart.",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:1021145-2",
+      "common_name": "Canjerana",
+      "form": "tree",
+      "flagships": [
+        "courtyard",
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: seedling leaf endpoints and monograph size bounds do not predict field diameter growth without local tree calibration.",
+      "parameters": {
+        "quantum_yield_mol_mol": {
+          "value": 0.047,
+          "units": "mol CO2 mol-1 photons",
+          "uncertainty": {
+            "kind": "standard_error",
+            "se": 0.002,
+            "sample_size": 5
+          },
+          "method": "gas_exchange_light_curve",
+          "evidence_tier": "measured_study",
+          "source": "Calzavara et al. (2019), DOI 10.32615/ps.2019.061, Table 2"
+        },
+        "dark_respiration_umol_m2_s": {
+          "value": 0.235,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "standard_error",
+            "se": 0.033,
+            "sample_size": 5
+          },
+          "method": "gas_exchange_light_curve",
+          "evidence_tier": "measured_study",
+          "source": "Calzavara et al. (2019), DOI 10.32615/ps.2019.061, Table 2"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 7.23,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "range",
+            "low": 6.8,
+            "high": 7.7,
+            "basis": "Propagated ±1 SE endpoint projection from Calzavara et al. (2019) Table 2 at assumed curvature 0.75"
+          },
+          "method": "derived_from_endpoints",
+          "evidence_tier": "derived_from_endpoints",
+          "source": "Derived from Calzavara et al. (2019) Table 2 via seedling-leaf-endpoints (crates/engine/src/plant/profile.rs)"
+        },
+        "curvature": {
+          "value": 0.75,
+          "units": "dimensionless",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.6,
+            "high": 0.9,
+            "rationale": "Assumed hyperbola convexity"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim assumed closure (seedling-leaf-endpoints (crates/engine/src/plant/profile.rs))"
+        },
+        "max_height_m": {
+          "value": 20,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 15,
+            "high": 22,
+            "basis": "Published mature height range"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Carvalho, Especies Arboreas Brasileiras (mature height 15-22 m)"
+        },
+        "max_leaf_area_m2": {
+          "value": 110,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 60,
+            "high": 170,
+            "rationale": "Allometric crown leaf-area ceiling chosen for Courtyard size floor"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Courtyard allometric closure (scripts/data/make-courtyard.mjs)"
+        },
+        "rooting_depth_m": {
+          "value": 2.5,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 1.2,
+            "high": 4,
+            "rationale": "Generic canopy-tree rooting depth prior"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim site-knowledge tree default (crates/cli/src/site_knowledge.rs)"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.64,
+        "stem_wood_scale_mol_c": 2.82,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": -2,
+        "frost_kill_c": -6,
+        "nitrogen_fixer": false,
+        "phenology_habit": "evergreen",
+        "provenance": "allometric-growth template: Atlantic Forest shade-tolerant hardwood wood-density & frost guild defaults."
+      }
+    },
+    {
+      "id": "trichilia-elegans",
+      "taxon": "Trichilia elegans A.Juss.",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:579413-1",
+      "common_name": "Pau-de-ervilha",
+      "form": "tree",
+      "flagships": [
+        "courtyard",
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: understory seedling leaf endpoints do not predict stand growth rate without calibration.",
+      "parameters": {
+        "quantum_yield_mol_mol": {
+          "value": 0.035,
+          "units": "mol CO2 mol-1 photons",
+          "uncertainty": {
+            "kind": "standard_error",
+            "se": 0.005,
+            "sample_size": 5
+          },
+          "method": "gas_exchange_light_curve",
+          "evidence_tier": "measured_study",
+          "source": "Calzavara et al. (2019), DOI 10.32615/ps.2019.061, Table 2"
+        },
+        "dark_respiration_umol_m2_s": {
+          "value": 0.022,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "standard_error",
+            "se": 0.012,
+            "sample_size": 5
+          },
+          "method": "gas_exchange_light_curve",
+          "evidence_tier": "measured_study",
+          "source": "Calzavara et al. (2019), DOI 10.32615/ps.2019.061, Table 2"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 5.05,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "range",
+            "low": 4.3,
+            "high": 5.9,
+            "basis": "Propagated ±1 SE endpoint projection from Calzavara et al. (2019) Table 2 at assumed curvature 0.75"
+          },
+          "method": "derived_from_endpoints",
+          "evidence_tier": "derived_from_endpoints",
+          "source": "Derived from Calzavara et al. (2019) Table 2 via seedling-leaf-endpoints (crates/engine/src/plant/profile.rs)"
+        },
+        "curvature": {
+          "value": 0.75,
+          "units": "dimensionless",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.6,
+            "high": 0.9,
+            "rationale": "Assumed hyperbola convexity"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim assumed closure (seedling-leaf-endpoints (crates/engine/src/plant/profile.rs))"
+        },
+        "max_height_m": {
+          "value": 8,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 4,
+            "high": 10,
+            "basis": "Published understory tree height range in Atlantic Forest"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Lorenzi, Arvores Brasileiras (understory small tree 4-10 m)"
+        },
+        "rooting_depth_m": {
+          "value": 1.8,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.8,
+            "high": 3,
+            "rationale": "Understory tree rooting depth prior"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim site-knowledge placeholder"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.65,
+        "stem_wood_scale_mol_c": 2.86,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": -2,
+        "frost_kill_c": -6,
+        "nitrogen_fixer": false,
+        "phenology_habit": "evergreen",
+        "provenance": "allometric-growth template: Atlantic Forest understory hardwood wood-density & frost guild defaults."
+      }
+    },
+    {
+      "id": "heliocarpus-americanus",
+      "taxon": "Heliocarpus americanus L.",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:834663-1",
+      "common_name": "Algodoeiro-do-mato",
+      "form": "tree",
+      "flagships": [
+        "courtyard",
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: seedling leaf endpoints and monograph size bounds do not predict field diameter growth without local tree calibration.",
+      "parameters": {
+        "quantum_yield_mol_mol": {
+          "value": 0.046,
+          "units": "mol CO2 mol-1 photons",
+          "uncertainty": {
+            "kind": "standard_error",
+            "se": 0.002,
+            "sample_size": 5
+          },
+          "method": "gas_exchange_light_curve",
+          "evidence_tier": "measured_study",
+          "source": "Calzavara et al. (2019), DOI 10.32615/ps.2019.061, Table 2 (published as H. popayanensis)"
+        },
+        "dark_respiration_umol_m2_s": {
+          "value": 0.506,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "standard_error",
+            "se": 0.044,
+            "sample_size": 5
+          },
+          "method": "gas_exchange_light_curve",
+          "evidence_tier": "measured_study",
+          "source": "Calzavara et al. (2019), DOI 10.32615/ps.2019.061, Table 2"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 8.88,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "range",
+            "low": 8.3,
+            "high": 9.5,
+            "basis": "Propagated ±1 SE endpoint projection from Calzavara et al. (2019) Table 2 at assumed curvature 0.75"
+          },
+          "method": "derived_from_endpoints",
+          "evidence_tier": "derived_from_endpoints",
+          "source": "Derived from Calzavara et al. (2019) Table 2 via seedling-leaf-endpoints (crates/engine/src/plant/profile.rs)"
+        },
+        "curvature": {
+          "value": 0.75,
+          "units": "dimensionless",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.6,
+            "high": 0.9,
+            "rationale": "Assumed hyperbola convexity"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim assumed closure (seedling-leaf-endpoints (crates/engine/src/plant/profile.rs))"
+        },
+        "max_height_m": {
+          "value": 16,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 12,
+            "high": 18,
+            "basis": "Published mature height range"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Lorenzi, Arvores Brasileiras (mature height 12-18 m)"
+        },
+        "max_leaf_area_m2": {
+          "value": 80,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 45,
+            "high": 125,
+            "rationale": "Allometric crown leaf-area ceiling chosen for Courtyard size floor"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Courtyard allometric closure (scripts/data/make-courtyard.mjs)"
+        },
+        "rooting_depth_m": {
+          "value": 2.5,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 1,
+            "high": 4,
+            "rationale": "Generic tree rooting depth prior"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim site-knowledge tree default (crates/cli/src/site_knowledge.rs)"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.36,
+        "stem_wood_scale_mol_c": 1.58,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": 0,
+        "frost_kill_c": -3,
+        "nitrogen_fixer": false,
+        "phenology_habit": "evergreen",
+        "provenance": "allometric-growth template: light-wood Neotropical pioneer wood-density & frost guild defaults."
+      }
+    },
+    {
+      "id": "dahlstedtia-muehlbergiana",
+      "taxon": "Dahlstedtia muehlbergiana (Hassl.) M.J.Silva & A.M.G.Azevedo",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77118422-1",
+      "common_name": "Rabo-de-bugio / Embira-de-sapo",
+      "form": "tree",
+      "flagships": [
+        "courtyard",
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: seedling leaf endpoints and monograph size bounds do not predict field diameter growth without local tree calibration.",
+      "parameters": {
+        "quantum_yield_mol_mol": {
+          "value": 0.055,
+          "units": "mol CO2 mol-1 photons",
+          "uncertainty": {
+            "kind": "standard_error",
+            "se": 0.005,
+            "sample_size": 5
+          },
+          "method": "gas_exchange_light_curve",
+          "evidence_tier": "measured_study",
+          "source": "Calzavara et al. (2019), DOI 10.32615/ps.2019.061, Table 2 (published as Lonchocarpus muehlbergianus)"
+        },
+        "dark_respiration_umol_m2_s": {
+          "value": 0.786,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "standard_error",
+            "se": 0.126,
+            "sample_size": 5
+          },
+          "method": "gas_exchange_light_curve",
+          "evidence_tier": "measured_study",
+          "source": "Calzavara et al. (2019), DOI 10.32615/ps.2019.061, Table 2"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 9.79,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "range",
+            "low": 8.9,
+            "high": 10.7,
+            "basis": "Propagated ±1 SE endpoint projection from Calzavara et al. (2019) Table 2 at assumed curvature 0.75"
+          },
+          "method": "derived_from_endpoints",
+          "evidence_tier": "derived_from_endpoints",
+          "source": "Derived from Calzavara et al. (2019) Table 2 via seedling-leaf-endpoints (crates/engine/src/plant/profile.rs)"
+        },
+        "curvature": {
+          "value": 0.75,
+          "units": "dimensionless",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.6,
+            "high": 0.9,
+            "rationale": "Assumed hyperbola convexity"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim assumed closure (seedling-leaf-endpoints (crates/engine/src/plant/profile.rs))"
+        },
+        "max_height_m": {
+          "value": 18,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 14,
+            "high": 22,
+            "basis": "Published mature height range"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Carvalho, Especies Arboreas Brasileiras (mature height 14-22 m)"
+        },
+        "max_leaf_area_m2": {
+          "value": 95,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 55,
+            "high": 150,
+            "rationale": "Allometric crown leaf-area ceiling chosen for Courtyard size floor"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Courtyard allometric closure (scripts/data/make-courtyard.mjs)"
+        },
+        "rooting_depth_m": {
+          "value": 2.5,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 1,
+            "high": 4,
+            "rationale": "Generic tree rooting depth prior"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim site-knowledge tree default (crates/cli/src/site_knowledge.rs)"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.66,
+        "stem_wood_scale_mol_c": 2.9,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": -2,
+        "frost_kill_c": -6,
+        "nitrogen_fixer": true,
+        "phenology_habit": "evergreen",
+        "provenance": "allometric-growth template: Fabaceae symbiotic N-fixer with Atlantic Forest hardwood wood-density & frost guild defaults."
+      }
+    },
+    {
+      "id": "euterpe-edulis",
+      "taxon": "Euterpe edulis Mart.",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:666899-1",
+      "common_name": "Palmito-juçara (Courtyard palm)",
+      "form": "palm",
+      "flagships": [
+        "courtyard"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: Courtyard palm uses generic leaf curve and assumed allometric ceilings.",
+      "parameters": {
+        "max_height_m": {
+          "value": 10,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 5,
+            "high": 15,
+            "basis": "Published mature stem height range in Atlantic Forest"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Lorenzi, Palmeiras Brasileiras; Lavinsky et al. (2014), DOI 10.1007/s11099-014-0038-5"
+        },
+        "max_leaf_area_m2": {
+          "value": 18,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 10,
+            "high": 28,
+            "rationale": "Courtyard palm crown leaf-area ceiling; not directly measured"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Courtyard allometric closure (scripts/data/make-courtyard.mjs)"
+        },
+        "rooting_depth_m": {
+          "value": 1.5,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.6,
+            "high": 2.5,
+            "rationale": "Fibrous palm root system prior"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim site-knowledge palm default (crates/cli/src/site_knowledge.rs)"
+        },
+        "leaf_turnover_per_day": {
+          "value": 0.0015,
+          "units": "day-1",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.0008,
+            "high": 0.003,
+            "rationale": "Frond lifespan ~1-3 yr placeholder"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Courtyard allometric closure (scripts/data/make-courtyard.mjs)"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.55,
+        "stem_wood_scale_mol_c": 2.5,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": -1,
+        "frost_kill_c": -4,
+        "nitrogen_fixer": false,
+        "phenology_habit": "evergreen",
+        "provenance": "allometric-growth template: Atlantic Forest palm biomechanical stem scale & subtropical frost guild defaults."
+      }
+    },
+    {
+      "id": "helianthus-annuus",
+      "taxon": "Helianthus annuus L.",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:329248-2",
+      "common_name": "Common sunflower (Courtyard herb)",
+      "form": "sunflower",
+      "flagships": [
+        "courtyard"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: chamber leaf curve is measured on one greenhouse individual; the height ceiling is a form default and the rooting depth an agronomic bound.",
+      "parameters": {
+        "max_height_m": {
+          "value": 2.2,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 1.5,
+            "high": 2.5,
+            "rationale": "Project bracket around the single FAO-56 Table 12 value of 2.0 m; the table gives no range"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim form default (crates/engine/src/plant/allometric_growth.rs). For comparison, Allen et al. (1998) FAO-56 Table 12 gives a maximum crop height of 2.0 m for sunflower"
+        },
+        "rooting_depth_m": {
+          "value": 1,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.8,
+            "high": 1.5,
+            "basis": "FAO-56 Table 22 maximum effective rooting depth for sunflower"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Allen et al. (1998) FAO-56 Table 22 (0.8-1.5 m)"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 28,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "range",
+            "low": 20,
+            "high": 36,
+            "basis": "LI-6800 sunflower chamber acquisition range in OBS-01 (Stinziano et al.)"
+          },
+          "method": "gas_exchange_light_curve",
+          "evidence_tier": "published_compilation",
+          "source": "Stinziano et al., photosynthesis A_Ci_Q_data_1.csv (OBS-01, references.bib)"
+        },
+        "max_leaf_area_m2": {
+          "value": 1.2,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.5,
+            "high": 2,
+            "rationale": "Single-stem leaf area ceiling placeholder"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim form default (crates/engine/src/plant/allometric_growth.rs)"
+        }
+      },
+      "biology_template": {
+        "stem_wood_scale_mol_c": 0.85,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": 0,
+        "frost_kill_c": -2,
+        "nitrogen_fixer": false,
+        "phenology_habit": "annual",
+        "provenance": "allometric-growth template: herbaceous tall forb stem scale & frost-tender annual guild defaults."
+      }
+    },
+    {
+      "id": "phaseolus-vulgaris",
+      "taxon": "Phaseolus vulgaris L.",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:514191-1",
+      "common_name": "Climbing bean (Courtyard climber)",
+      "form": "bean",
+      "flagships": [
+        "courtyard"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: form-default height and agronomic root bounds only; leaf physiology uses generic curve.",
+      "parameters": {
+        "max_height_m": {
+          "value": 2.4,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.4,
+            "high": 2.5,
+            "rationale": "Lower bound is the FAO-56 Table 12 height for green and dry beans (0.4 m); the upper bound for a trellised pole bean is the project's assumption"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim form default for the Courtyard pole bean (crates/engine/src/plant/allometric_growth.rs). For comparison, Allen et al. (1998) FAO-56 Table 12 gives a maximum crop height of 0.4 m for green beans and for dry beans"
+        },
+        "rooting_depth_m": {
+          "value": 0.6,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.5,
+            "high": 0.9,
+            "basis": "FAO-56 Table 22 maximum root depth, spanning the green bean and dry bean rows"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Allen et al. (1998) FAO-56 Table 22 (beans, green 0.5-0.7 m; beans, dry and pulses 0.6-0.9 m)"
+        },
+        "max_leaf_area_m2": {
+          "value": 1.5,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.5,
+            "high": 2.5,
+            "rationale": "Courtyard climber leaf-area ceiling placeholder"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim form default (crates/engine/src/plant/allometric_growth.rs)"
+        }
+      },
+      "biology_template": {
+        "stem_wood_scale_mol_c": 0.7,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": 0,
+        "frost_kill_c": -1.5,
+        "nitrogen_fixer": true,
+        "phenology_habit": "annual",
+        "provenance": "allometric-growth template: Fabaceae symbiotic N-fixing herbaceous annual guild defaults."
+      }
+    },
+    {
+      "id": "mimosa-pudica",
+      "taxon": "Mimosa pudica L.",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:508064-1",
+      "common_name": "Sensitive plant (Courtyard groundcover)",
+      "form": "sensitive",
+      "flagships": [
+        "courtyard"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: physiological and allometric rates are assumed placeholders.",
+      "parameters": {
+        "max_height_m": {
+          "value": 0.75,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.3,
+            "high": 1,
+            "rationale": "Subshrub habit height bound; Williams & Raghavan (1966) covers pulvinus motion, not mature height"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim form default (allometric_growth.rs); morphology context Williams & Raghavan (1966) DOI 10.1093/jxb/17.4.742"
+        },
+        "max_leaf_area_m2": {
+          "value": 0.45,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.15,
+            "high": 0.8,
+            "rationale": "Groundcover leaf-area ceiling placeholder"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim form default (crates/engine/src/plant/allometric_growth.rs)"
+        },
+        "rooting_depth_m": {
+          "value": 0.5,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.25,
+            "high": 0.8,
+            "rationale": "Herbaceous groundcover rooting depth prior"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim site-knowledge non-woody default (crates/cli/src/site_knowledge.rs)"
+        }
+      },
+      "biology_template": {
+        "stem_wood_scale_mol_c": 0.6,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": 1,
+        "frost_kill_c": -1.5,
+        "nitrogen_fixer": true,
+        "phenology_habit": "evergreen",
+        "provenance": "allometric-growth template: Fabaceae symbiotic N-fixing subshrub guild defaults."
+      }
+    },
+    {
+      "id": "poaceae-turf-lawn",
+      "taxon": "Poaceae (warm-season lawn turf guild)",
+      "common_name": "Courtyard lawn grass",
+      "form": "grass",
+      "flagships": [
+        "courtyard",
+        "district"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: form-default height and FAO-56 rooting bounds only; carbon allocation is a form placeholder.",
+      "parameters": {
+        "max_height_m": {
+          "value": 0.55,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.1,
+            "high": 0.6,
+            "rationale": "Lower bound is the FAO-56 Table 12 height for mown turf (0.10 m); the 0.60 m upper bound for an unmown sward is the project's assumption and is not in Table 12"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim form default (crates/engine/src/plant/allometric_growth.rs). For comparison, Allen et al. (1998) FAO-56 Table 12 gives 0.10 m for turf grass (cool and warm season), 0.15-0.30 m for rotated grazing pasture and 0.10 m for extensive grazing"
+        },
+        "rooting_depth_m": {
+          "value": 0.5,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.5,
+            "high": 1,
+            "basis": "FAO-56 Table 22 maximum root depth for turf grass, cool and warm season"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Allen et al. (1998) FAO-56 Table 22 (turf grass 0.5-1.0 m)"
+        },
+        "max_leaf_area_m2": {
+          "value": 0.4,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.15,
+            "high": 0.7,
+            "rationale": "Per-tuft leaf area ceiling placeholder"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim form default (crates/engine/src/plant/allometric_growth.rs)"
+        }
+      },
+      "biology_template": {
+        "stem_wood_scale_mol_c": 0.45,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": -5,
+        "frost_kill_c": -18,
+        "nitrogen_fixer": false,
+        "phenology_habit": "drought_deciduous",
+        "provenance": "allometric-growth template: perennial turf grass biomechanical scale & frost guild defaults."
+      }
+    },
+    {
+      "id": "ginkgo-biloba",
+      "taxon": "Ginkgo biloba L.",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:262125-1",
+      "common_name": "Maidenhair tree (Minneapolis W 32nd St boulevard)",
+      "form": "tree",
+      "flagships": [
+        "district"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: urban boulevard cultivar ('The President') lacks site-calibrated growth rate here.",
+      "parameters": {
+        "max_height_m": {
+          "value": 20,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 15,
+            "high": 25,
+            "basis": "Urban street-tree mature height range for male upright cultivars"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Gilman & Watson (1993) USFS Fact Sheet ST-273; Minneapolis MPRB register (data/sites/minneapolis/west-32nd.csv)"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 10,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "range",
+            "low": 6,
+            "high": 14,
+            "basis": "Temperate deciduous tree leaf-level light-saturated photosynthetic capacity range (GLOPNET)"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Wright et al. (2004) GLOPNET, DOI 10.1038/nature02403 (PHY-09)"
+        },
+        "rooting_depth_m": {
+          "value": 1.2,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.6,
+            "high": 2.5,
+            "rationale": "Constrained urban street-tree boulevard trench vs open soil"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim urban district soil-pit prior"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.48,
+        "stem_wood_scale_mol_c": 2.11,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": -15,
+        "frost_kill_c": -28,
+        "nitrogen_fixer": false,
+        "phenology_habit": "cold_deciduous",
+        "provenance": "allometric-growth template: temperate cold-deciduous urban tree wood-density & frost guild defaults."
+      }
+    },
+    {
+      "id": "platanus-x-acerifolia",
+      "taxon": "Platanus × acerifolia (Aiton) Willd.",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:685826-1",
+      "common_name": "London plane (Munich / Croydon urban street tree)",
+      "form": "tree",
+      "flagships": [
+        "district"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: surveyed height and crown diameter come from urban LiDAR inventories, not longitudinal growth.",
+      "parameters": {
+        "surveyed_mean_height_m": {
+          "value": 18.3,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 7.9,
+            "high": 26.1,
+            "basis": "Minimum and maximum height of the sampled trees in Parhizgar et al. (2025) Table 1 (n = 509); the sample mixes tree sizes, so this is not a mature-height range"
+          },
+          "method": "field_inventory_or_scan",
+          "evidence_tier": "measured_study",
+          "source": "Parhizgar et al. (2025), Trees, DOI 10.1007/s00468-025-02637-7, Table 1 (n = 509 Munich London planes)"
+        },
+        "surveyed_crown_diameter_m": {
+          "value": 13.4,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 4,
+            "high": 22.5,
+            "basis": "Minimum and maximum crown diameter of the sampled trees in Parhizgar et al. (2025) Table 1 (n = 509); the sample mixes tree sizes"
+          },
+          "method": "field_inventory_or_scan",
+          "evidence_tier": "measured_study",
+          "source": "Parhizgar et al. (2025), Trees, DOI 10.1007/s00468-025-02637-7, Table 1 (n = 509)"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 12,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "range",
+            "low": 8,
+            "high": 17,
+            "basis": "Temperate broadleaf urban tree photosynthetic capacity range (GLOPNET)"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Wright et al. (2004) GLOPNET, DOI 10.1038/nature02403 (PHY-09)"
+        },
+        "rooting_depth_m": {
+          "value": 1.5,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.8,
+            "high": 3,
+            "rationale": "Urban street-tree rooting depth prior"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim urban district soil-pit prior"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.56,
+        "stem_wood_scale_mol_c": 2.46,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": -12,
+        "frost_kill_c": -24,
+        "nitrogen_fixer": false,
+        "phenology_habit": "cold_deciduous",
+        "provenance": "allometric-growth template: temperate cold-deciduous London plane wood-density & frost guild defaults."
+      }
+    },
+    {
+      "id": "populus-nigra-italica",
+      "taxon": "Populus nigra L. 'Italica'",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:776777-1",
+      "common_name": "Lombardy poplar (Munich narrow-crown street tree)",
+      "form": "tree",
+      "flagships": [
+        "district"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: surveyed height and narrow crown width come from Munich LiDAR scans, not growth rates.",
+      "parameters": {
+        "surveyed_mean_height_m": {
+          "value": 24,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 8.08,
+            "high": 31.9,
+            "basis": "Minimum and maximum height of the sampled trees in Parhizgar et al. (2025) Table 1 (n = 275); the sample mixes tree sizes, so this is not a mature-height range"
+          },
+          "method": "field_inventory_or_scan",
+          "evidence_tier": "measured_study",
+          "source": "Parhizgar et al. (2025), Trees, DOI 10.1007/s00468-025-02637-7, Table 1 (n = 275 Munich Lombardy poplars)"
+        },
+        "surveyed_crown_diameter_m": {
+          "value": 4.2,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.1,
+            "high": 8.03,
+            "basis": "Minimum and maximum crown diameter of the sampled trees in Parhizgar et al. (2025) Table 1 (n = 275); the sample mixes tree sizes"
+          },
+          "method": "field_inventory_or_scan",
+          "evidence_tier": "measured_study",
+          "source": "Parhizgar et al. (2025), Trees, DOI 10.1007/s00468-025-02637-7, Table 1 (n = 275)"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 15,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "range",
+            "low": 10,
+            "high": 22,
+            "basis": "Fast-growing temperate Populus deciduous leaf photosynthetic capacity range"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Wright et al. (2004) GLOPNET, DOI 10.1038/nature02403 (PHY-09)"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.41,
+        "stem_wood_scale_mol_c": 1.8,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": -15,
+        "frost_kill_c": -30,
+        "nitrogen_fixer": false,
+        "phenology_habit": "cold_deciduous",
+        "provenance": "allometric-growth template: temperate fast-growing poplar wood-density & frost guild defaults."
+      }
+    },
+    {
+      "id": "fia-pitch-yellow-pine",
+      "taxon": "Pinus rigida Mill. / Pinus taeda L. (yellow pine guild)",
+      "common_name": "Pitch & southern yellow pines",
+      "form": "tree",
+      "flagships": [
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: cohort stand growth requires a regional fertility rating fitted to FIA remeasurements.",
+      "parameters": {
+        "gross_capacity_umol_m2_s": {
+          "value": 8.5,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "range",
+            "low": 5.5,
+            "high": 12,
+            "basis": "Needleleaf evergreen Pinus photosynthetic capacity range across eastern US studies"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Reich et al. (1998) Oecologia 114; Wright et al. (2004) GLOPNET"
+        },
+        "specific_leaf_area_m2_mol_c": {
+          "value": 0.16,
+          "units": "m2 mol-1 leaf C",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.11,
+            "high": 0.22,
+            "basis": "Evergreen needleleaf SLA (~45-90 cm2 g-1 dry mass at 0.50 g C g-1)"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Reich et al. (1998) Oecologia 114; Wright et al. (2004) GLOPNET"
+        },
+        "max_age_years": {
+          "value": 200,
+          "units": "yr",
+          "uncertainty": {
+            "kind": "range",
+            "low": 150,
+            "high": 300,
+            "basis": "Silvics longevity range across P. rigida and P. taeda"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Burns & Honkala (1990) Silvics of North America, Vol. 1 (Conifers)"
+        },
+        "maturity_age_years": {
+          "value": 15,
+          "units": "yr",
+          "uncertainty": {
+            "kind": "range",
+            "low": 8,
+            "high": 25,
+            "basis": "Seed-bearing maturity age across open and closed pine stands"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Burns & Honkala (1990) Silvics of North America, Vol. 1"
+        },
+        "shade_tolerance": {
+          "value": 0.2,
+          "units": "0-1 index",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.1,
+            "high": 0.35,
+            "basis": "Shade-intolerant rating in Burns & Honkala mapped to 0-1 scale"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Burns & Honkala (1990) Silvics of North America, Vol. 1"
+        },
+        "annual_background_mortality": {
+          "value": 0.011,
+          "units": "yr-1",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.005,
+            "high": 0.025,
+            "rationale": "Baseline non-disturbance stem mortality rate varies strongly with stand density and age"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim FIA guild parameter table (crates/cli/src/experiments/fia_succession.rs)"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.48,
+        "stem_wood_scale_mol_c": 2.11,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": -20,
+        "frost_kill_c": -35,
+        "nitrogen_fixer": false,
+        "phenology_habit": "evergreen",
+        "provenance": "allometric-growth template: eastern US conifer guild wood-density & boreal/temperate frost defaults."
+      }
+    },
+    {
+      "id": "fia-other-conifer",
+      "taxon": "Tsuga canadensis (L.) Carrière / Pinus strobus L. / Chamaecyparis (tolerant conifer guild)",
+      "common_name": "Eastern hemlock, white pine & cedar",
+      "form": "tree",
+      "flagships": [
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: cohort stand growth requires a regional fertility rating fitted to FIA remeasurements.",
+      "parameters": {
+        "gross_capacity_umol_m2_s": {
+          "value": 7.5,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "range",
+            "low": 4.5,
+            "high": 10.5,
+            "basis": "Shade-tolerant conifer leaf photosynthetic capacity range (GLOPNET)"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Wright et al. (2004) GLOPNET; Reich et al. (1998)"
+        },
+        "specific_leaf_area_m2_mol_c": {
+          "value": 0.18,
+          "units": "m2 mol-1 leaf C",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.12,
+            "high": 0.26,
+            "basis": "Shade-tolerant evergreen conifer SLA range"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Wright et al. (2004) GLOPNET"
+        },
+        "max_age_years": {
+          "value": 250,
+          "units": "yr",
+          "uncertainty": {
+            "kind": "range",
+            "low": 200,
+            "high": 450,
+            "basis": "Silvics longevity across P. strobus and T. canadensis"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Burns & Honkala (1990) Silvics of North America, Vol. 1"
+        },
+        "maturity_age_years": {
+          "value": 20,
+          "units": "yr",
+          "uncertainty": {
+            "kind": "range",
+            "low": 15,
+            "high": 35,
+            "basis": "Seed-bearing maturity age in Burns & Honkala"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Burns & Honkala (1990) Silvics of North America, Vol. 1"
+        },
+        "shade_tolerance": {
+          "value": 0.75,
+          "units": "0-1 index",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.55,
+            "high": 0.95,
+            "basis": "Intermediate (P. strobus) to very tolerant (T. canadensis)"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Burns & Honkala (1990) Silvics of North America, Vol. 1"
+        },
+        "annual_background_mortality": {
+          "value": 0.009,
+          "units": "yr-1",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.004,
+            "high": 0.02,
+            "rationale": "Baseline non-disturbance stem mortality closure"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim FIA guild parameter table (crates/cli/src/experiments/fia_succession.rs)"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.42,
+        "stem_wood_scale_mol_c": 1.85,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": -22,
+        "frost_kill_c": -38,
+        "nitrogen_fixer": false,
+        "phenology_habit": "evergreen",
+        "provenance": "allometric-growth template: eastern US softwood conifer guild wood-density & frost defaults."
+      }
+    },
+    {
+      "id": "fia-oak-hickory",
+      "taxon": "Quercus alba L. / Quercus rubra L. / Carya spp. (upland oak-hickory guild)",
+      "common_name": "Upland oaks & hickories",
+      "form": "tree",
+      "flagships": [
+        "district",
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: requires local tree remeasurements or regional fertility rating.",
+      "parameters": {
+        "gross_capacity_umol_m2_s": {
+          "value": 11.5,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "range",
+            "low": 8,
+            "high": 16,
+            "basis": "Eastern US temperate deciduous Quercus/Carya leaf capacity range"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Reich et al. (1998) Oecologia 114; Wright et al. (2004) GLOPNET"
+        },
+        "specific_leaf_area_m2_mol_c": {
+          "value": 0.3,
+          "units": "m2 mol-1 leaf C",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.22,
+            "high": 0.4,
+            "basis": "Temperate deciduous oak/hickory SLA range"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Reich et al. (1998) Oecologia 114; Wright et al. (2004) GLOPNET"
+        },
+        "max_age_years": {
+          "value": 250,
+          "units": "yr",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 180,
+            "high": 600,
+            "rationale": "Upper bound is for Quercus alba only: the Silvics white oak chapter records individual trees 600 years old. The lower bound is the project's assumption. The Q. rubra and Carya chapters were not checked"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim FIA guild parameter table (crates/cli/src/experiments/fia_succession.rs). For comparison, Rogers, Quercus alba, in Burns & Honkala (1990) Silvics of North America, Vol. 2 (Hardwoods)"
+        },
+        "maturity_age_years": {
+          "value": 25,
+          "units": "yr",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 20,
+            "high": 50,
+            "rationale": "Bounds are for Quercus alba only: the Silvics white oak chapter says trees normally bear seed between 50 and 200 years and open-grown trees as early as 20 years. The guild value sits below the normal onset for white oak. The Q. rubra and Carya chapters were not checked"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim FIA guild parameter table (crates/cli/src/experiments/fia_succession.rs). For comparison, Rogers, Quercus alba, in Burns & Honkala (1990) Silvics of North America, Vol. 2 (Hardwoods)"
+        },
+        "shade_tolerance": {
+          "value": 0.45,
+          "units": "0-1 index",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.3,
+            "high": 0.6,
+            "basis": "Intermediate shade tolerance in Burns & Honkala"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Burns & Honkala (1990) Silvics of North America, Vol. 2"
+        },
+        "annual_background_mortality": {
+          "value": 0.01,
+          "units": "yr-1",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.005,
+            "high": 0.022,
+            "rationale": "Baseline non-disturbance stem mortality closure"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim FIA guild parameter table (crates/cli/src/experiments/fia_succession.rs)"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.65,
+        "stem_wood_scale_mol_c": 2.86,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": -15,
+        "frost_kill_c": -30,
+        "nitrogen_fixer": false,
+        "phenology_habit": "cold_deciduous",
+        "provenance": "allometric-growth template: dense temperate deciduous hardwood guild wood-density & frost defaults."
+      }
+    },
+    {
+      "id": "fia-red-maple-sweetgum",
+      "taxon": "Acer rubrum L. / Liquidambar styraciflua L. / Nyssa sylvatica Marshall (generalist hardwood guild)",
+      "common_name": "Red maple, sweetgum & blackgum",
+      "form": "tree",
+      "flagships": [
+        "district",
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: requires local tree remeasurements or regional fertility rating.",
+      "parameters": {
+        "gross_capacity_umol_m2_s": {
+          "value": 10.5,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "range",
+            "low": 7,
+            "high": 14.5,
+            "basis": "Eastern deciduous generalist leaf capacity range (GLOPNET)"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Wright et al. (2004) GLOPNET; Reich et al. (1998)"
+        },
+        "specific_leaf_area_m2_mol_c": {
+          "value": 0.34,
+          "units": "m2 mol-1 leaf C",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.25,
+            "high": 0.46,
+            "basis": "Temperate deciduous maple/sweetgum SLA range"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Wright et al. (2004) GLOPNET"
+        },
+        "max_age_years": {
+          "value": 180,
+          "units": "yr",
+          "uncertainty": {
+            "kind": "range",
+            "low": 120,
+            "high": 250,
+            "basis": "Silvics longevity across Acer rubrum and Liquidambar styraciflua"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Burns & Honkala (1990) Silvics of North America, Vol. 2"
+        },
+        "maturity_age_years": {
+          "value": 15,
+          "units": "yr",
+          "uncertainty": {
+            "kind": "range",
+            "low": 8,
+            "high": 25,
+            "basis": "Seed-bearing maturity age in Burns & Honkala"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Burns & Honkala (1990) Silvics of North America, Vol. 2"
+        },
+        "shade_tolerance": {
+          "value": 0.7,
+          "units": "0-1 index",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.45,
+            "high": 0.85,
+            "basis": "Shade-tolerant (A. rubrum) to intermediate (L. styraciflua)"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Burns & Honkala (1990) Silvics of North America, Vol. 2"
+        },
+        "annual_background_mortality": {
+          "value": 0.011,
+          "units": "yr-1",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.005,
+            "high": 0.024,
+            "rationale": "Baseline non-disturbance stem mortality closure"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim FIA guild parameter table (crates/cli/src/experiments/fia_succession.rs)"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.52,
+        "stem_wood_scale_mol_c": 2.29,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": -15,
+        "frost_kill_c": -30,
+        "nitrogen_fixer": false,
+        "phenology_habit": "cold_deciduous",
+        "provenance": "allometric-growth template: medium-density temperate deciduous hardwood guild defaults."
+      }
+    },
+    {
+      "id": "fia-birch-tulip-pioneer",
+      "taxon": "Liriodendron tulipifera L. / Betula spp. / Populus tremuloides Michx. (pioneer hardwood guild)",
+      "common_name": "Yellow-poplar, birches & aspen",
+      "form": "tree",
+      "flagships": [
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: cohort stand growth requires a regional fertility rating fitted to FIA remeasurements.",
+      "parameters": {
+        "gross_capacity_umol_m2_s": {
+          "value": 13.5,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "range",
+            "low": 9.5,
+            "high": 19,
+            "basis": "Fast-growing pioneer deciduous leaf capacity range"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Reich et al. (1998) Oecologia 114; Wright et al. (2004) GLOPNET"
+        },
+        "specific_leaf_area_m2_mol_c": {
+          "value": 0.38,
+          "units": "m2 mol-1 leaf C",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.28,
+            "high": 0.5,
+            "basis": "Early-successional deciduous broadleaf SLA range"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Reich et al. (1998) Oecologia 114; Wright et al. (2004) GLOPNET"
+        },
+        "max_age_years": {
+          "value": 150,
+          "units": "yr",
+          "uncertainty": {
+            "kind": "range",
+            "low": 80,
+            "high": 250,
+            "basis": "Silvics longevity across Populus tremuloides, Betula, and Liriodendron"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Burns & Honkala (1990) Silvics of North America, Vol. 2"
+        },
+        "maturity_age_years": {
+          "value": 15,
+          "units": "yr",
+          "uncertainty": {
+            "kind": "range",
+            "low": 10,
+            "high": 20,
+            "basis": "Seed-bearing maturity age in Burns & Honkala"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Burns & Honkala (1990) Silvics of North America, Vol. 2"
+        },
+        "shade_tolerance": {
+          "value": 0.25,
+          "units": "0-1 index",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.1,
+            "high": 0.4,
+            "basis": "Shade-intolerant pioneer rating in Burns & Honkala"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Burns & Honkala (1990) Silvics of North America, Vol. 2"
+        },
+        "annual_background_mortality": {
+          "value": 0.014,
+          "units": "yr-1",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.007,
+            "high": 0.03,
+            "rationale": "Higher self-thinning / pioneer mortality closure"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim FIA guild parameter table (crates/cli/src/experiments/fia_succession.rs)"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.44,
+        "stem_wood_scale_mol_c": 1.94,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": -18,
+        "frost_kill_c": -34,
+        "nitrogen_fixer": false,
+        "phenology_habit": "cold_deciduous",
+        "provenance": "allometric-growth template: temperate deciduous pioneer hardwood guild defaults."
+      }
+    },
+    {
+      "id": "fia-beech-sugar-maple-tolerant",
+      "taxon": "Acer saccharum Marshall / Fagus grandifolia Ehrh. (shade-tolerant hardwood guild)",
+      "common_name": "Sugar maple & American beech",
+      "form": "tree",
+      "flagships": [
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: cohort stand growth requires a regional fertility rating fitted to FIA remeasurements.",
+      "parameters": {
+        "gross_capacity_umol_m2_s": {
+          "value": 9.8,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "range",
+            "low": 6.5,
+            "high": 13.5,
+            "basis": "Late-successional shade-tolerant hardwood leaf capacity range"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Wright et al. (2004) GLOPNET; Reich et al. (1998)"
+        },
+        "specific_leaf_area_m2_mol_c": {
+          "value": 0.36,
+          "units": "m2 mol-1 leaf C",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.26,
+            "high": 0.48,
+            "basis": "Shade-tolerant deciduous broadleaf SLA range"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Wright et al. (2004) GLOPNET"
+        },
+        "max_age_years": {
+          "value": 260,
+          "units": "yr",
+          "uncertainty": {
+            "kind": "range",
+            "low": 200,
+            "high": 400,
+            "basis": "Silvics longevity across Acer saccharum and Fagus grandifolia"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Burns & Honkala (1990) Silvics of North America, Vol. 2"
+        },
+        "maturity_age_years": {
+          "value": 25,
+          "units": "yr",
+          "uncertainty": {
+            "kind": "range",
+            "low": 20,
+            "high": 40,
+            "basis": "Seed-bearing maturity age in Burns & Honkala"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Burns & Honkala (1990) Silvics of North America, Vol. 2"
+        },
+        "shade_tolerance": {
+          "value": 0.85,
+          "units": "0-1 index",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.75,
+            "high": 0.98,
+            "basis": "Very shade-tolerant rating in Burns & Honkala"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Burns & Honkala (1990) Silvics of North America, Vol. 2"
+        },
+        "annual_background_mortality": {
+          "value": 0.009,
+          "units": "yr-1",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.004,
+            "high": 0.02,
+            "rationale": "Baseline non-disturbance stem mortality closure"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim FIA guild parameter table (crates/cli/src/experiments/fia_succession.rs)"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.62,
+        "stem_wood_scale_mol_c": 2.73,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": -18,
+        "frost_kill_c": -34,
+        "nitrogen_fixer": false,
+        "phenology_habit": "cold_deciduous",
+        "provenance": "allometric-growth template: shade-tolerant dense temperate hardwood guild defaults."
+      }
+    },
+    {
+      "id": "schinus-terebinthifolia",
+      "taxon": "Schinus terebinthifolia Raddi",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:71403-1",
+      "common_name": "Aroeira-pimenteira (Mata Atlântica)",
+      "form": "shrub",
+      "flagships": [
+        "courtyard",
+        "district",
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: monograph size and wood-density bounds do not predict site diameter growth without local remeasurements.",
+      "parameters": {
+        "max_height_m": {
+          "value": 7,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 3,
+            "high": 10,
+            "basis": "Published mature height range for Brazilian Atlantic Forest populations"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Lorenzi, Arvores Brasileiras (Vol. 1): mature stature 5-10 m; shrub to small pioneer tree form 3-10 m"
+        },
+        "wood_density_g_cm3": {
+          "value": 0.61,
+          "units": "g cm-3",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.54,
+            "high": 0.7,
+            "basis": "Published wood specific gravity range for Schinus terebinthifolia"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Chave et al. (2009) / Zanne et al. (2009), Global Wood Density Database, DOI 10.5061/dryad.235"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 11.5,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 8,
+            "high": 15,
+            "rationale": "Subtropical pioneer Anacardiaceae leaf capacity prior pending local light-curve assay"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Mata Atlantica pioneer shrub closure (phenology in de Almeida & Viani 2021, DOI 10.1111/btp.12869)"
+        },
+        "max_leaf_area_m2": {
+          "value": 18,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 8,
+            "high": 32,
+            "rationale": "Multi-stemmed shrub/small-tree crown leaf-area ceiling; not directly measured here"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim shrub allometric closure"
+        },
+        "rooting_depth_m": {
+          "value": 1.8,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 1,
+            "high": 3,
+            "rationale": "Woody pioneer shrub/small-tree rooting depth prior; site soil depth overrides"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim woody shrub rooting prior"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.61,
+        "stem_wood_scale_mol_c": 1.04,
+        "biomechanical_height_exponent": 0.38,
+        "frost_damage_c": -1,
+        "frost_kill_c": -4,
+        "nitrogen_fixer": false,
+        "phenology_habit": "evergreen",
+        "provenance": "Wood density from Global Wood Density Database (Zanne et al. 2009, DOI 10.5061/dryad.235); shrub scale 0.85 * (0.61 / 0.50); Mata Atlantica phenology documented in de Almeida & Viani (2021, DOI 10.1111/btp.12869)."
+      }
+    },
+    {
+      "id": "eugenia-uniflora",
+      "taxon": "Eugenia uniflora L.",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:595817-1",
+      "common_name": "Pitangueira (Mata Atlântica)",
+      "form": "shrub",
+      "flagships": [
+        "courtyard",
+        "district",
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: monograph size and wood-density bounds do not predict site growth without local calibration.",
+      "parameters": {
+        "max_height_m": {
+          "value": 5.5,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 2,
+            "high": 8,
+            "basis": "Published mature height range in Brazilian Atlantic Forest and landscaping cultivation"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Lorenzi, Arvores Brasileiras (Vol. 1): shrub to small tree 4-8 m (2-8 m across open and understory habitats)"
+        },
+        "wood_density_g_cm3": {
+          "value": 0.72,
+          "units": "g cm-3",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.64,
+            "high": 0.8,
+            "basis": "Published wood specific gravity range for Myrtaceae / Eugenia uniflora"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Chave et al. (2009) / Zanne et al. (2009), Global Wood Density Database, DOI 10.5061/dryad.235"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 8.5,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 5.5,
+            "high": 12,
+            "rationale": "Shade-tolerant to intermediate Myrtaceae leaf capacity prior pending local light curve"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Mata Atlantica understory shrub closure"
+        },
+        "max_leaf_area_m2": {
+          "value": 14,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 6,
+            "high": 24,
+            "rationale": "Dense multi-stemmed shrub crown leaf-area ceiling; not directly measured"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim shrub allometric closure"
+        },
+        "rooting_depth_m": {
+          "value": 1.5,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.8,
+            "high": 2.5,
+            "rationale": "Understory woody shrub rooting prior; site soil depth overrides"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim woody shrub rooting prior"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.72,
+        "stem_wood_scale_mol_c": 1.22,
+        "biomechanical_height_exponent": 0.38,
+        "frost_damage_c": -2,
+        "frost_kill_c": -5,
+        "nitrogen_fixer": false,
+        "phenology_habit": "evergreen",
+        "provenance": "Wood density from Global Wood Density Database (Zanne et al. 2009, DOI 10.5061/dryad.235); shrub scale 0.85 * (0.72 / 0.50); subtropical Atlantic Forest Myrtaceae frost bounds."
+      }
+    },
+    {
+      "id": "inga-vera",
+      "taxon": "Inga vera Willd.",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:129155-2",
+      "common_name": "Ingá-do-brejo (Mata Atlântica N-fixer)",
+      "form": "tree",
+      "flagships": [
+        "courtyard",
+        "district",
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: monograph size and wood-density bounds do not predict site growth without local calibration.",
+      "parameters": {
+        "max_height_m": {
+          "value": 10,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 5,
+            "high": 15,
+            "basis": "Published mature height range for riparian Mata Atlantica Inga vera"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Lorenzi, Arvores Brasileiras (Vol. 1): mature height 5-15 m in riparian and Atlantic Forest restoration stands"
+        },
+        "wood_density_g_cm3": {
+          "value": 0.56,
+          "units": "g cm-3",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.49,
+            "high": 0.63,
+            "basis": "Published basic wood density range for Inga vera"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Chave et al. (2009) / Zanne et al. (2009), Global Wood Density Database, DOI 10.5061/dryad.235"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 12,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 8.5,
+            "high": 16,
+            "rationale": "Fast-growing nodulating Fabaceae nurse tree capacity prior"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Mata Atlantica N-fixing Fabaceae closure"
+        },
+        "max_leaf_area_m2": {
+          "value": 60,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 30,
+            "high": 95,
+            "rationale": "Spreading riparian crown leaf-area ceiling; not directly measured"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim tree allometric closure"
+        },
+        "rooting_depth_m": {
+          "value": 2.5,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 1.2,
+            "high": 4,
+            "rationale": "Riparian tree rooting depth prior; site soil depth overrides"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim tree rooting prior"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.56,
+        "stem_wood_scale_mol_c": 2.46,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": 0,
+        "frost_kill_c": -3,
+        "nitrogen_fixer": true,
+        "phenology_habit": "evergreen",
+        "provenance": "Symbiotic N-fixing Fabaceae (Mimosoideae) framework restoration tree; wood density from Zanne et al. (2009, DOI 10.5061/dryad.235); stem_wood_scale = 2.2 * (0.56 / 0.50)."
+      }
+    },
+    {
+      "id": "handroanthus-chrysotrichus",
+      "taxon": "Handroanthus chrysotrichus (Mart. ex DC.) Mattos",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:109840-1",
+      "common_name": "Ipê-amarelo (Mata Atlântica)",
+      "form": "tree",
+      "flagships": [
+        "courtyard",
+        "district",
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: monograph size and wood-density bounds do not predict site growth without local calibration.",
+      "parameters": {
+        "max_height_m": {
+          "value": 10,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 4,
+            "high": 14,
+            "basis": "Published mature height range for Handroanthus chrysotrichus in Mata Atlantica and urban arborization"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Lorenzi, Arvores Brasileiras (Vol. 1): mature height 4-10 m (up to 14 m in closed forest)"
+        },
+        "wood_density_g_cm3": {
+          "value": 0.82,
+          "units": "g cm-3",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.74,
+            "high": 0.92,
+            "basis": "Published basic wood density range for Handroanthus / Tabebuia chrysotricha"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Chave et al. (2009) / Zanne et al. (2009), Global Wood Density Database, DOI 10.5061/dryad.235"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 10,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 7,
+            "high": 13.5,
+            "rationale": "Late-secondary Bignoniaceae hardwood leaf capacity prior"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Mata Atlantica hardwood closure"
+        },
+        "max_leaf_area_m2": {
+          "value": 48,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 25,
+            "high": 80,
+            "rationale": "Ornamental/forest canopy leaf-area ceiling; not directly measured"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim tree allometric closure"
+        },
+        "rooting_depth_m": {
+          "value": 2.8,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 1.5,
+            "high": 4.5,
+            "rationale": "Deep-rooted dry-season deciduous hardwood prior; site soil depth overrides"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim tree rooting prior"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.82,
+        "stem_wood_scale_mol_c": 3.61,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": -1,
+        "frost_kill_c": -4,
+        "nitrogen_fixer": false,
+        "phenology_habit": "drought_deciduous",
+        "provenance": "High-density Mata Atlantica Bignoniaceae; wood density from Zanne et al. (2009, DOI 10.5061/dryad.235); stem_wood_scale = 2.2 * (0.82 / 0.50); winter/dry-season deciduous flowering habit."
+      }
+    },
+    {
+      "id": "araucaria-angustifolia",
+      "taxon": "Araucaria angustifolia (Bertol.) Kuntze",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:261676-1",
+      "common_name": "Pinheiro-do-paraná (Mata Atlântica)",
+      "form": "tree",
+      "flagships": [
+        "district",
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: wood density and mature height bounds do not predict site diameter growth without local remeasurements.",
+      "parameters": {
+        "max_height_m": {
+          "value": 28,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 20,
+            "high": 35,
+            "basis": "Published mature height range for Mixed Ombrophilous Forest emergent Araucaria"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Lorenzi, Arvores Brasileiras (Vol. 1): mature height 20-35 m (occasionally up to 50 m in old-growth stands)"
+        },
+        "wood_density_g_cm3": {
+          "value": 0.43,
+          "units": "g cm-3",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.38,
+            "high": 0.48,
+            "basis": "Measured basic wood density range across stem classes of Araucaria angustifolia"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Zaque et al. (2018), Pesquisa Florestal Brasileira 38, DOI 10.4336/2018.pfb.38e201601368"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 8.5,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 6,
+            "high": 11.5,
+            "rationale": "Subtropical evergreen conifer needle capacity prior"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim subtropical conifer closure"
+        },
+        "max_leaf_area_m2": {
+          "value": 110,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 65,
+            "high": 180,
+            "rationale": "Candelabra-crown emergent conifer leaf-area ceiling; not directly measured"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim conifer allometric closure"
+        },
+        "rooting_depth_m": {
+          "value": 3.2,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 1.8,
+            "high": 5,
+            "rationale": "Deep taproot highland conifer prior; site soil depth overrides"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim tree rooting prior"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.43,
+        "stem_wood_scale_mol_c": 1.89,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": -8,
+        "frost_kill_c": -14,
+        "nitrogen_fixer": false,
+        "phenology_habit": "evergreen",
+        "provenance": "Endangered southern Brazilian Atlantic Forest conifer; wood density from Zaque et al. (2018, DOI 10.4336/2018.pfb.38e201601368); stem_wood_scale = 2.2 * (0.43 / 0.50); frost-hardy highland Araucaria bounds."
+      }
+    },
+    {
+      "id": "bertholletia-excelsa",
+      "taxon": "Bertholletia excelsa Bonpl.",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:591643-1",
+      "common_name": "Castanheira-do-pará (Amazônia)",
+      "form": "tree",
+      "flagships": [
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: wood density, mature height, and plantation gas-exchange ranges do not predict site growth without local calibration.",
+      "parameters": {
+        "max_height_m": {
+          "value": 42,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 30,
+            "high": 50,
+            "basis": "Published emergent canopy height range in terra firme Amazonian forest"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Lorenzi, Arvores Brasileiras (Vol. 1): emergent Amazonian tree 30-50 m"
+        },
+        "wood_density_g_cm3": {
+          "value": 0.59,
+          "units": "g cm-3",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.55,
+            "high": 0.69,
+            "basis": "Published basic wood density range across stem heights of Bertholletia excelsa"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Chave et al. (2009) DOI 10.5061/dryad.235; Oliveira et al. (2025), Rev. Bras. Cienc. Ambient., DOI 10.5327/Z2176-94781643"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 11,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "range",
+            "low": 7.5,
+            "high": 15,
+            "basis": "Published light-saturated assimilation range across canopy/thinning treatments in Amazonian stands"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "de Oliveira et al. (2024), Theoretical and Experimental Plant Physiology, DOI 10.1007/s40626-024-00317-4"
+        },
+        "max_leaf_area_m2": {
+          "value": 180,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 100,
+            "high": 280,
+            "rationale": "Emergent Lecythidaceae crown leaf-area ceiling; not directly measured here"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Amazonian emergent tree closure"
+        },
+        "rooting_depth_m": {
+          "value": 4,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 2,
+            "high": 7,
+            "rationale": "Deep terra firme Amazonian emergent rooting prior; site soil depth overrides"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Amazonian deep-root prior"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.59,
+        "stem_wood_scale_mol_c": 2.6,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": 4,
+        "frost_kill_c": 0,
+        "nitrogen_fixer": false,
+        "phenology_habit": "tropical_radiation_flush",
+        "provenance": "Amazonian hyperdominant emergent Lecythidaceae; wood density from Chave et al. (2009) & Oliveira et al. (2025, DOI 10.5327/Z2176-94781643); stem_wood_scale = 2.2 * (0.59 / 0.50); tropical frost-sensitive bounds."
+      }
+    },
+    {
+      "id": "euterpe-oleracea",
+      "taxon": "Euterpe oleracea Mart.",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:666920-1",
+      "common_name": "Açaizeiro (Amazônia)",
+      "form": "palm",
+      "flagships": [
+        "courtyard",
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: published palm height and assimilation ranges do not predict site growth without local calibration.",
+      "parameters": {
+        "max_height_m": {
+          "value": 16,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 10,
+            "high": 22,
+            "basis": "Published mature stem height range for clustering Amazonian varzea palms"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Lorenzi et al., Palmeiras Brasileiras e Exoticas Cultivadas: mature stipes 10-20+ m"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 7,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "range",
+            "low": 4,
+            "high": 10,
+            "basis": "Published light-saturated assimilation range for young to subcanopy Euterpe oleracea"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Calbo & Moraes (2000), Rev. Bras. Bot. / Amazonian palm ecophysiology compilation"
+        },
+        "max_leaf_area_m2": {
+          "value": 24,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 14,
+            "high": 38,
+            "rationale": "Pinnate palm crown leaf-area ceiling; not directly measured here"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim palm allometric closure"
+        },
+        "rooting_depth_m": {
+          "value": 1.5,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.6,
+            "high": 2.5,
+            "rationale": "Floodplain varzea fibrous palm root system prior; site soil depth overrides"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim palm rooting prior"
+        }
+      },
+      "biology_template": {
+        "stem_wood_scale_mol_c": 2.5,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": 5,
+        "frost_kill_c": 1,
+        "nitrogen_fixer": false,
+        "phenology_habit": "evergreen",
+        "provenance": "Amazonian varzea clustering palm (monocot stipe, no secondary wood); palm default stem_wood_scale_mol_c = 2.5; equatorial chill-sensitive bounds."
+      }
+    },
+    {
+      "id": "ceiba-pentandra",
+      "taxon": "Ceiba pentandra (L.) Gaertn.",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:559132-1",
+      "common_name": "Samaúma (Amazônia)",
+      "form": "tree",
+      "flagships": [
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: wood density and mature emergent height bounds do not predict site growth without local calibration.",
+      "parameters": {
+        "max_height_m": {
+          "value": 45,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 35,
+            "high": 55,
+            "basis": "Published emergent height range for Amazonian Ceiba pentandra"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Lorenzi, Arvores Brasileiras: emergent rainforest giant 35-55 m"
+        },
+        "wood_density_g_cm3": {
+          "value": 0.28,
+          "units": "g cm-3",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.23,
+            "high": 0.32,
+            "basis": "Published basic wood density range for Ceiba pentandra"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Chave et al. (2006), DOI 10.1111/j.1365-2484.2006.01131.x; Global Wood Density Database DOI 10.5061/dryad.235"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 14.5,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 10.5,
+            "high": 19,
+            "rationale": "Fast-growing light-demanding Amazonian emergent Malvaceae capacity prior"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Amazonian pioneer-emergent closure (cf. Dias & Marenco 2016, DOI 10.3832/ifor1655-008)"
+        },
+        "max_leaf_area_m2": {
+          "value": 240,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 140,
+            "high": 360,
+            "rationale": "Massive emergent umbrella-crown leaf-area ceiling; not directly measured here"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Amazonian emergent tree closure"
+        },
+        "rooting_depth_m": {
+          "value": 3.5,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 1.8,
+            "high": 6,
+            "rationale": "Buttressed emergent rooting prior; site soil depth overrides"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Amazonian tree rooting prior"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.28,
+        "stem_wood_scale_mol_c": 1.23,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": 4,
+        "frost_kill_c": 0,
+        "nitrogen_fixer": false,
+        "phenology_habit": "drought_deciduous",
+        "provenance": "Ultra-low wood density Amazonian emergent Malvaceae; wood density from Chave et al. (2006, DOI 10.1111/j.1365-2484.2006.01131.x); stem_wood_scale = 2.2 * (0.28 / 0.50)."
+      }
+    },
+    {
+      "id": "cedrela-odorata",
+      "taxon": "Cedrela odorata L.",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:577781-1",
+      "common_name": "Cedro-rosa / Cedro-amazônico (Amazônia & Mata Atlântica)",
+      "form": "tree",
+      "flagships": [
+        "district",
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: wood density and mature canopy height bounds do not predict site growth without local calibration.",
+      "parameters": {
+        "max_height_m": {
+          "value": 28,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 20,
+            "high": 35,
+            "basis": "Published mature canopy height range in Amazonian and Atlantic tropical moist forest"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Lorenzi, Arvores Brasileiras: mature canopy tree 20-35 m"
+        },
+        "wood_density_g_cm3": {
+          "value": 0.42,
+          "units": "g cm-3",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.38,
+            "high": 0.46,
+            "basis": "Published basic wood density range for Cedrela odorata"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Chave et al. (2006), DOI 10.1111/j.1365-2484.2006.01131.x; Global Wood Density Database DOI 10.5061/dryad.235"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 11.5,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 8,
+            "high": 15.5,
+            "rationale": "Gap-opportunistic deciduous Meliaceae leaf capacity prior"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Neotropical Meliaceae closure"
+        },
+        "max_leaf_area_m2": {
+          "value": 115,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 65,
+            "high": 180,
+            "rationale": "Canopy Meliaceae crown leaf-area ceiling; not directly measured here"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim tree allometric closure"
+        },
+        "rooting_depth_m": {
+          "value": 3,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 1.5,
+            "high": 5,
+            "rationale": "Neotropical canopy tree rooting prior; site soil depth overrides"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim tree rooting prior"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.42,
+        "stem_wood_scale_mol_c": 1.85,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": 1,
+        "frost_kill_c": -2,
+        "nitrogen_fixer": false,
+        "phenology_habit": "drought_deciduous",
+        "provenance": "Neotropical Amazonian/Atlantic Meliaceae; wood density from Chave et al. (2006, DOI 10.1111/j.1365-2484.2006.01131.x); stem_wood_scale = 2.2 * (0.42 / 0.50)."
+      }
+    },
+    {
+      "id": "theobroma-cacao",
+      "taxon": "Theobroma cacao L.",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:320783-2",
+      "common_name": "Cacaueiro (Amazônia — sub-bosque / SAF)",
+      "form": "shrub",
+      "flagships": [
+        "courtyard",
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: understory stature and wood-density bounds do not predict site growth or yield without local calibration.",
+      "parameters": {
+        "max_height_m": {
+          "value": 6,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 4,
+            "high": 8,
+            "basis": "Published understory mature height range in Amazonian forest and shaded agroforestry (cabruca / SAF)"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Published cacao agroforestry and Amazonian understory monograph bounds (4-8 m)"
+        },
+        "wood_density_g_cm3": {
+          "value": 0.43,
+          "units": "g cm-3",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.38,
+            "high": 0.48,
+            "basis": "Published basic wood density range for Theobroma cacao"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Chave et al. (2009) / Zanne et al. (2009), Global Wood Density Database, DOI 10.5061/dryad.235"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 6.5,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 4.5,
+            "high": 9,
+            "rationale": "Shade-adapted tropical understory Malvaceae capacity prior"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Amazonian understory shrub closure"
+        },
+        "max_leaf_area_m2": {
+          "value": 22,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 12,
+            "high": 36,
+            "rationale": "Shaded understory spreading crown leaf-area ceiling; not directly measured here"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim shrub allometric closure"
+        },
+        "rooting_depth_m": {
+          "value": 1.5,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.8,
+            "high": 2.5,
+            "rationale": "Understory woody taproot + surface feeder root prior; site soil depth overrides"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim woody shrub rooting prior"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.43,
+        "stem_wood_scale_mol_c": 0.73,
+        "biomechanical_height_exponent": 0.38,
+        "frost_damage_c": 6,
+        "frost_kill_c": 2,
+        "nitrogen_fixer": false,
+        "phenology_habit": "evergreen",
+        "provenance": "Native Amazonian shade-tolerant understory species used in Mata Atlantica cabruca and Amazonian SAF restoration; wood density from Zanne et al. (2009, DOI 10.5061/dryad.235); shrub scale 0.85 * (0.43 / 0.50)."
+      }
+    },
+    {
+      "id": "quercus-ilex",
+      "taxon": "Quercus ilex L.",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:296319-1",
+      "common_name": "Holm oak (Mediterranean evergreen — Puéchabon anchor)",
+      "form": "tree",
+      "flagships": [
+        "district",
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: wood density and canopy-scale leaf capacity bounds anchor the Puéchabon drought benchmark but do not predict new-site diameter growth without local remeasurements.",
+      "parameters": {
+        "max_height_m": {
+          "value": 10,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 5,
+            "high": 15,
+            "basis": "Published Mediterranean coppice (5-6 m at Puéchabon) to mature woodland height (15 m)"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Rambal et al. (1996), Ann. Sci. For. 53, DOI 10.1051/forest:19960234; Limousin et al. (2009) FR-Pue site record"
+        },
+        "wood_density_g_cm3": {
+          "value": 0.82,
+          "units": "g cm-3",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.75,
+            "high": 0.9,
+            "basis": "Published basic wood density range for Quercus ilex"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Chave et al. (2009) / Zanne et al. (2009), Global Wood Density Database, DOI 10.5061/dryad.235"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 11,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "range",
+            "low": 8,
+            "high": 14.5,
+            "basis": "Published sunlit leaf photosynthetic capacity range for Mediterranean Quercus ilex at Puéchabon"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Rambal et al. (1996), Ann. Sci. For. 53, 547-560, DOI 10.1051/forest:19960234"
+        },
+        "max_leaf_area_m2": {
+          "value": 45,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 20,
+            "high": 80,
+            "rationale": "Dense sclerophyllous Mediterranean oak crown ceiling; site LAI ~2.2-2.8 at Puéchabon"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Mediterranean evergreen oak closure"
+        },
+        "rooting_depth_m": {
+          "value": 4,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 2,
+            "high": 6,
+            "rationale": "Deep karstic limestone rooting depth typical of Puéchabon Quercus ilex; site soil depth overrides"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim Mediterranean deep-root prior"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.82,
+        "stem_wood_scale_mol_c": 3.61,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": -10,
+        "frost_kill_c": -16,
+        "nitrogen_fixer": false,
+        "phenology_habit": "evergreen",
+        "provenance": "Validation anchor species for FR-Pue (Puéchabon) drought exclusion benchmark; wood density from Zanne et al. (2009, DOI 10.5061/dryad.235); leaf capacity from Rambal et al. (1996, DOI 10.1051/forest:19960234)."
+      }
+    },
+    {
+      "id": "shorea-macrophylla",
+      "taxon": "Shorea macrophylla (de Vriese) P.S.Ashton",
+      "taxon_uri": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:321353-1",
+      "common_name": "Engkabang (Bornean dipterocarp — Central Kalimantan anchor)",
+      "form": "tree",
+      "flagships": [
+        "landscape"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: wood density and mature height bounds anchor the Central Kalimantan N=368 spatial competition benchmark but require local calibration at new sites.",
+      "parameters": {
+        "max_height_m": {
+          "value": 35,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 25,
+            "high": 45,
+            "basis": "Published mature height range for Bornean dipterocarp Shorea macrophylla"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Ashton Bornean Dipterocarpaceae monograph; Central Kalimantan progeny trial inventory in data/sites/shorea-macrophylla/"
+        },
+        "wood_density_g_cm3": {
+          "value": 0.38,
+          "units": "g cm-3",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.33,
+            "high": 0.44,
+            "basis": "Published light red meranti wood density range for Shorea macrophylla"
+          },
+          "method": "trait_database_compilation",
+          "evidence_tier": "published_compilation",
+          "source": "Chave et al. (2009) / Zanne et al. (2009), Global Wood Density Database, DOI 10.5061/dryad.235"
+        },
+        "gross_capacity_umol_m2_s": {
+          "value": 11,
+          "units": "umol CO2 m-2 s-1",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 8,
+            "high": 14.5,
+            "rationale": "Dipterocarp restoration sapling/pole leaf capacity prior"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim dipterocarp closure (data/sites/shorea-macrophylla/)"
+        },
+        "max_leaf_area_m2": {
+          "value": 140,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 80,
+            "high": 220,
+            "rationale": "Emergent dipterocarp crown leaf-area ceiling; not directly measured here"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim tree allometric closure"
+        },
+        "rooting_depth_m": {
+          "value": 3,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 1.5,
+            "high": 5,
+            "rationale": "Humid tropical dipterocarp rooting prior; site soil depth overrides"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim tree rooting prior"
+        }
+      },
+      "biology_template": {
+        "wood_density_g_cm3": 0.38,
+        "stem_wood_scale_mol_c": 1.67,
+        "biomechanical_height_exponent": 0.36,
+        "frost_damage_c": 6,
+        "frost_kill_c": 2,
+        "nitrogen_fixer": false,
+        "phenology_habit": "evergreen",
+        "provenance": "Validation anchor species for Central Kalimantan spatial competition benchmark (N=368, data/sites/shorea-macrophylla/); wood density from Zanne et al. (2009, DOI 10.5061/dryad.235); stem_wood_scale = 2.2 * (0.38 / 0.50)."
+      }
+    },
+    {
+      "id": "festuca-arundinacea-meadow",
+      "taxon": "Lolium arundinaceum (Schreb.) Darbysh. / Festuca (cool-season C3 meadow guild)",
+      "common_name": "Cool-season C3 meadow grass",
+      "form": "grass",
+      "flagships": [
+        "courtyard",
+        "district"
+      ],
+      "growth_pace_status": "Uncalibrated for site growth pace: FAO-56 rooting bounds and herbaceous form ceilings only; leaf allocation uses form defaults.",
+      "parameters": {
+        "max_height_m": {
+          "value": 0.75,
+          "units": "m",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.35,
+            "high": 1.1,
+            "rationale": "Unmown temperate C3 bunchgrass / meadow sward stature ceiling"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim C3 meadow grass closure"
+        },
+        "max_leaf_area_m2": {
+          "value": 0.55,
+          "units": "m2",
+          "uncertainty": {
+            "kind": "assumed_range",
+            "low": 0.25,
+            "high": 0.9,
+            "rationale": "Per-clump meadow sward leaf area ceiling"
+          },
+          "method": "assumed_default",
+          "evidence_tier": "assumed_placeholder",
+          "source": "EcoSim grass allometric closure"
+        },
+        "rooting_depth_m": {
+          "value": 0.8,
+          "units": "m",
+          "uncertainty": {
+            "kind": "range",
+            "low": 0.5,
+            "high": 1.2,
+            "basis": "FAO-56 effective rooting depth range for temperate cool-season pasture and meadow grasses"
+          },
+          "method": "published_monograph_range",
+          "evidence_tier": "published_compilation",
+          "source": "Allen et al. (1998), FAO Irrigation and Drainage Paper 56, Table 22 (cool-season grasses)"
+        }
+      },
+      "biology_template": {
+        "stem_wood_scale_mol_c": 0.1,
+        "biomechanical_height_exponent": 0.42,
+        "frost_damage_c": -12,
+        "frost_kill_c": -22,
+        "nitrogen_fixer": false,
+        "phenology_habit": "cold_deciduous",
+        "provenance": "Temperate cool-season C3 Poaceae meadow guild complementing warm-season turf; FAO-56 rooting depth (Allen et al. 1998 Table 22); frost-hardy temperate meadow bounds."
+      }
+    }
+  ]
+}

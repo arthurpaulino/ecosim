@@ -1,0 +1,232 @@
+{
+  "model": "living-garden",
+  "step_seconds": 900,
+  "environment": {
+    "schema": 1,
+    "model": "synthetic-garden-environment",
+    "site": {
+      "latitude_deg": 52,
+      "longitude_deg": 0
+    },
+    "grid": {
+      "columns": 2,
+      "rows": 2,
+      "width_m": 5
+    },
+    "wall": {
+      "west_m": 0,
+      "east_m": 10,
+      "north_m": 9,
+      "height_m": 1
+    },
+    "capacity_m": [
+      0.01,
+      0.01,
+      0.01,
+      0.01
+    ],
+    "initial_water_m": [
+      0.001,
+      0,
+      0.001,
+      0
+    ],
+    "forcing": [
+      {
+        "start": 1718971200,
+        "end": 1718974800,
+        "direct_normal_ppfd": 700,
+        "diffuse_horizontal_ppfd": 120,
+        "rain_m": 0,
+        "wind_east_m_s": 1,
+        "wind_north_m_s": -0.5
+      }
+    ]
+  },
+  "leaf_response": {
+    "quantum_yield_mol_co2_per_mol_photons": 0.04,
+    "gross_capacity_umol_co2_m2_s": 18,
+    "curvature": 0.75,
+    "dark_respiration_umol_co2_m2_s": 1
+  },
+  "leaf_m2_per_mol_structural_c": 0.6,
+  "water_m3_per_mol_gross_c": 0.012,
+  "growth_fraction": 0.65,
+  "plants": [
+    {
+      "id": 1,
+      "form": "tree",
+      "east_m": 2.5,
+      "north_m": 2.5,
+      "height_m": 1.4,
+      "structural_mol_c": 1,
+      "reserve_mol_c": 0.12,
+      "roots": [
+        {
+          "east_cells": 0,
+          "north_cells": 0,
+          "layer": 0,
+          "parts": 1
+        },
+        {
+          "east_cells": 1,
+          "north_cells": 0,
+          "layer": 1,
+          "parts": 1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "form": "palm",
+      "east_m": 7.5,
+      "north_m": 2.5,
+      "height_m": 1.2,
+      "structural_mol_c": 1,
+      "reserve_mol_c": 0.12,
+      "roots": [
+        {
+          "east_cells": 0,
+          "north_cells": 0,
+          "layer": 1,
+          "parts": 1
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "at": 1718972100,
+      "sequence": 0,
+      "action": {
+        "kind": "nitrogen",
+        "flow": {
+          "process": "apply",
+          "east_m": 1.5,
+          "north_m": 0.5,
+          "mg_n": 30
+        }
+      }
+    },
+    {
+      "at": 1718972100,
+      "sequence": 1,
+      "action": {
+        "kind": "nitrogen",
+        "flow": {
+          "process": "apply",
+          "east_m": 1.5,
+          "north_m": 1.5,
+          "mg_n": 20
+        }
+      }
+    },
+    {
+      "at": 1718973000,
+      "sequence": 2,
+      "action": {
+        "kind": "nitrogen",
+        "flow": {
+          "process": "exchange",
+          "from_enu_m": [
+            1.5,
+            0.5
+          ],
+          "to_enu_m": [
+            2.5,
+            0.5
+          ],
+          "max_mg_n": 25
+        }
+      }
+    },
+    {
+      "at": 1718973000,
+      "sequence": 3,
+      "action": {
+        "kind": "nitrogen",
+        "flow": {
+          "process": "exchange",
+          "from_enu_m": [
+            1.5,
+            1.5
+          ],
+          "to_enu_m": [
+            2.5,
+            1.5
+          ],
+          "max_mg_n": 15
+        }
+      }
+    },
+    {
+      "at": 1718973900,
+      "sequence": 4,
+      "action": {
+        "kind": "nitrogen",
+        "flow": {
+          "process": "exchange",
+          "from_enu_m": [
+            2.5,
+            0.5
+          ],
+          "to_enu_m": [
+            1.5,
+            0.5
+          ],
+          "max_mg_n": 5
+        }
+      }
+    },
+    {
+      "at": 1718973900,
+      "sequence": 5,
+      "action": {
+        "kind": "nitrogen",
+        "flow": {
+          "process": "uptake",
+          "plant": 1,
+          "east_m": 0.5,
+          "north_m": 0.5,
+          "max_mg_n": 12
+        }
+      }
+    }
+  ],
+  "soil_profile": {
+    "surface_thickness_m": 0.1,
+    "lower": [
+      {
+        "thickness_m": 0.3,
+        "capacity_m": [
+          0.02,
+          0.02,
+          0.02,
+          0.02
+        ],
+        "initial_water_m": [
+          0.004,
+          0.00001,
+          0.004,
+          0.00001
+        ]
+      }
+    ]
+  },
+  "nitrogen_tiles": {
+    "model": "static-nutrient-tiles",
+    "grid": {
+      "columns": 10,
+      "rows": 10,
+      "width_m": 1
+    },
+    "coarse_tiles": [
+      {
+        "west_column": 0,
+        "south_row": 0,
+        "edge_cells": 2
+      }
+    ],
+    "provenance": "Synthetic conservative exchange across two 1 m faces of a 2 m tile."
+  }
+}

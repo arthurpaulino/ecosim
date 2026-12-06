@@ -1,0 +1,105 @@
+{
+  "model": "living-garden",
+  "step_seconds": 900,
+  "environment": {
+    "schema": 1,
+    "model": "synthetic-garden-environment",
+    "site": {
+      "latitude_deg": 52,
+      "longitude_deg": 0
+    },
+    "grid": {
+      "columns": 1,
+      "rows": 1,
+      "width_m": 10
+    },
+    "capacity_m": [
+      0.03
+    ],
+    "initial_water_m": [
+      0.01
+    ],
+    "forcing": [
+      {
+        "start": 1718928000,
+        "end": 1718953200,
+        "rain_m": 0,
+        "wind_east_m_s": 1,
+        "wind_north_m_s": -0.5,
+        "ppfd_timing": "held_horizontal",
+        "total_horizontal_ppfd": 1530
+      }
+    ]
+  },
+  "leaf_response": {
+    "quantum_yield_mol_co2_per_mol_photons": 0.04,
+    "gross_capacity_umol_co2_m2_s": 18,
+    "curvature": 0.75,
+    "dark_respiration_umol_co2_m2_s": 1
+  },
+  "leaf_m2_per_mol_structural_c": 0.6,
+  "water_m3_per_mol_gross_c": 0.012,
+  "growth_fraction": 0.65,
+  "plants": [
+    {
+      "id": 1,
+      "form": "tree",
+      "east_m": 5,
+      "north_m": 5,
+      "height_m": 1.4,
+      "structural_mol_c": 1,
+      "reserve_mol_c": 0.12,
+      "leaf_profile": 1
+    }
+  ],
+  "events": [],
+  "direct_leaf_profiles": [
+    {
+      "id": 1,
+      "form": "tree",
+      "taxon": "Gossypium hirsutum, cv. Sicot",
+      "source": "https://doi.org/10.1111/nph.18165",
+      "study_support": "Horizontal leaf-disc assay. The tree form, ambient site, carbon stocks, exchange coefficients and water demand are synthetic carriers. Only functional PSII during the 7 h illumination is compared.",
+      "basis": "assumed",
+      "response": {
+        "quantum_yield_mol_co2_per_mol_photons": 0.04,
+        "gross_capacity_umol_co2_m2_s": 18,
+        "curvature": 0.75,
+        "dark_respiration_umol_co2_m2_s": 1
+      },
+      "photoinhibition": {
+        "model": "leaf-psii-activity",
+        "source": "Yi et al. (2022), Fig. 2b and Table 1. Damage slope 0.00045 h^-1 per µmol m^-2 s^-1 gives 0.125 m²/mol. Illuminated repair knots are the published initial rates. Holding those rates throughout exposure is experimental. Zero dark repair is an unused assumption for this light-only experiment.",
+        "acclimation_and_stage": "Intact PSII activity normalized to the start of illumination in cotton leaf discs floated on water, illuminated on the adaxial side at 26 °C.",
+        "initial_functional_fraction": 1,
+        "inactivation_m2_per_mol_photons": 0.125,
+        "repair_curve": [
+          {
+            "ppfd_umol_m2_s": 0,
+            "repair_per_hour": 0
+          },
+          {
+            "ppfd_umol_m2_s": 526,
+            "repair_per_hour": 3.7
+          },
+          {
+            "ppfd_umol_m2_s": 810,
+            "repair_per_hour": 1.9
+          },
+          {
+            "ppfd_umol_m2_s": 1197,
+            "repair_per_hour": 2.34
+          },
+          {
+            "ppfd_umol_m2_s": 1530,
+            "repair_per_hour": 1.96
+          },
+          {
+            "ppfd_umol_m2_s": 1953,
+            "repair_per_hour": 1.71
+          }
+        ]
+      }
+    }
+  ]
+}

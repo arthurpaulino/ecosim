@@ -1,0 +1,7 @@
+{
+  "protocol":"schedule-revision",
+  "changes":[
+    {"operation":"move","sequence":1,"scheduled_at":1718972100,"to":1718974800},
+    {"operation":"move","sequence":2,"scheduled_at":1718974800,"to":1718972100}
+  ]
+}

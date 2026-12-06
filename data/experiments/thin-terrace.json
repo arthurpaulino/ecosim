@@ -1,0 +1,9 @@
+{
+  "protocol": "ecoregion-thinning-plan",
+  "census_at": 1704067200,
+  "at": 1719792000,
+  "region": 0,
+  "stems": 300,
+  "selection_seed": 42,
+  "fate": "export_whole_plants"
+}

@@ -1,0 +1,12 @@
+{
+  "source": "Berghage et al. (2009), Green Roofs for Stormwater Runoff Control, EPA/600/R-09/026, chapter 3, Precipitation Summary and Roof Runoff Volumes.",
+  "url": "https://www.epa.gov/sites/default/files/2015-10/documents/green_roofs_runoff_control.pdf#page=29",
+  "site": "Penn State Center for Green Roof Research, University Park, Pennsylvania",
+  "period": "January to November 2005",
+  "conventional_roofs": 2,
+  "station_events": 111,
+  "events_with_runoff": 72,
+  "matched_precipitation_mm": 683,
+  "mean_asphalt_runoff_mm": 587,
+  "between_roof_sd_mm": 43
+}

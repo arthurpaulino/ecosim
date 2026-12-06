@@ -1,0 +1,37 @@
+# Rust / Cargo (Cargo.lock is intentionally tracked for --locked builds)
+/target/
+**/*.rs.bk
+*.pdb
+
+# Godot 4 & GDExtension build/cache outputs
+/frontend/godot/.godot/
+/frontend/godot/bin/
+/frontend/godot/.import/
+/frontend/godot/override.cfg
+/exports/
+*.translation
+
+# EcoSim local run outputs & scratch files
+/papers/*/build/
+*.archive
+*.jsonl
+*.log
+*.tmp
+
+# Scripts / Node / Python tooling
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
+.direnv/
+.env
+.env.*

@@ -1,0 +1,42 @@
+{
+  "protocol": "forest-stock-crosswalk",
+  "table_source": "Synthetic age classes from data/mapped-forest.json.",
+  "map_source": "Synthetic six-hectare layout in planting-communities.asc.",
+  "stock_source": "Synthetic six-hectare layout to verify forest initialization, orientation and harvest accounting. Stocking and establishment dates are design inputs.",
+  "cell_width_m": 100,
+  "first_plant_id": 100,
+  "cohorts": [
+    {
+      "code": 10,
+      "taxon": "Synthetic broadleaf class",
+      "age_class_years": 2,
+      "established_at": 1640995200,
+      "stock_id": 1,
+      "stems_per_cell": 400
+    },
+    {
+      "code": 10,
+      "taxon": "Synthetic palm class",
+      "age_class_years": 1,
+      "established_at": 1672531200,
+      "stock_id": 2,
+      "stems_per_cell": 100
+    },
+    {
+      "code": 20,
+      "taxon": "Synthetic broadleaf class",
+      "age_class_years": 3,
+      "established_at": 1609459200,
+      "stock_id": 1,
+      "stems_per_cell": 120
+    },
+    {
+      "code": 20,
+      "taxon": "Synthetic broadleaf class",
+      "age_class_years": 1,
+      "established_at": 1672531200,
+      "stock_id": 1,
+      "stems_per_cell": 80
+    }
+  ]
+}

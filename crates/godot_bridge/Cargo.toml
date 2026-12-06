@@ -1,0 +1,16 @@
+[package]
+name = "ecosim-godot"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Godot 4.7 GDExtension bridge for EcoSim Desktop Studio"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+ecosim = { path = "../engine" }
+godot = { version = "=0.5.5", default-features = false, features = ["api-4-7"] }
+serde_json = "=1.0.149"

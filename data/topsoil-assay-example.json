@@ -1,0 +1,11 @@
+{
+  "source": "Synthetic opening inventory for data/topsoil-detritus.json",
+  "support_id": "synthetic wet cell",
+  "stock_basis": "fixed_depth",
+  "cell": 0,
+  "at": 1718971200,
+  "cell_area_m2": 1,
+  "surface_depth_m": 0.1,
+  "soc_kg_c_m2": 2,
+  "total_n_kg_n_m2": 0.2
+}

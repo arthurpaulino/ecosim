@@ -1,0 +1,6 @@
+# PLUMBER2 Snow-Free Flux Towers
+
+- **Flux & meteorology:** PLUMBER2 v1.0 (Ukkola, Abramowitz & De Kauwe 2022, doi:10.5194/essd-14-449-2022; dataset doi:10.25914/5fdb0902607e1, **CC-BY-4.0**; FLUXNET2015 and OzFlux site records; cite each file's `source_citation` when publishing site results). Retrieved 5–6 Dec 2026 via `node scripts/data/fetch-plumber2-sites.mjs` from `https://thredds.nci.org.au/thredds/dodsC/ks32/CLEX_Data/PLUMBER2/v1-0/`.
+- **Soil reference (`soils.csv`, first 14 sites):** SoilGrids 2.0 (Poggio et al. 2021, doi:10.5194/soil-7-217-2021, **CC-BY-4.0**), retrieved 6 Dec 2026 via `node scripts/data/fetch-soilgrids-sites.mjs` (fine-earth water content scaled by `1 - coarse_fraction`).
+- **Splits (`sites.csv`):** 8 development, 6 intermediate (scored during earlier protocol design), 8 unseen final towers.
+- **Data caveats:** Raw PLUMBER2 `RH` and `VPD` attributes are mislabeled `"%"` and `"hPa"` while storing fractions and kPa on inspected sites; `fetch-plumber2-sites.mjs` derives RH from specific humidity, pressure, and temperature instead. Local-standard-time UTC offsets are verified against the shortwave centroid. Hourly values average half-hourly records; rain is summed.

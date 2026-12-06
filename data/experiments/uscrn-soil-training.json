@@ -1,0 +1,165 @@
+{
+  "protocol": "uscrn-soil-training",
+  "training_sha256": {
+    "asheville_spring_2023": "f157b6cd60da336c5241a9f4660d610d45768cb51c1e9eb695708807496fa4d2",
+    "june_2024_temperature": "63c7c55242419d8cb60b9d7e5547162dcc56817685fe2f796c4db6fc6a8fd527",
+    "june_2024_water": "bf4496b864aa997ce5549098258e31ecb5ff83be19d5cec8e8c328febe54f439",
+    "june_2025_temperature": "1ede508ab89aae02e3fd3bdb792b6762cbfe251969300f47f0b8746fe82cdae4",
+    "june_2025_water": "2c59b40a5fa983c3ea0b4a83d6be0ecef90d9509ffc2dd75f362b695ca1a73bd",
+    "regional_spring_2023": "fa416a952615abacba25549f1282a9776fd1bb3291cc7c2a324d02320bf201c8"
+  },
+  "asheville": {
+    "rain_fraction": 1.0,
+    "fraction": 0.949,
+    "lower": 0.0,
+    "capacity": 0.37,
+    "pairs": 24,
+    "training_end": 0.32
+  },
+  "stations": {
+    "03728": {
+      "spring": {
+        "available_vwc_days": 61,
+        "adjacent_dry_pairs": 26,
+        "capacity_vwc": 0.174,
+        "local_recession": {
+          "lower_vwc": 0.0,
+          "retained_per_day": 0.925,
+          "tau_days": 12.826837196241197
+        }
+      },
+      "effective_rain_fraction": 0.23,
+      "summer": {
+        "reference_demand_mm_day": 5.1357170258534675,
+        "constant_retained_per_day": 0.881,
+        "demand_scaled_retained_per_day": 0.878
+      }
+    },
+    "03758": {
+      "spring": {
+        "available_vwc_days": 61,
+        "adjacent_dry_pairs": 33,
+        "capacity_vwc": 0.41,
+        "local_recession": {
+          "lower_vwc": 0.015935545935545786,
+          "retained_per_day": 0.937,
+          "tau_days": 15.367593589274458
+        }
+      },
+      "effective_rain_fraction": 0.43,
+      "summer": {
+        "reference_demand_mm_day": 6.004372535289622,
+        "constant_retained_per_day": 0.901,
+        "demand_scaled_retained_per_day": 0.899
+      }
+    },
+    "53878": {
+      "spring": {
+        "available_vwc_days": 61,
+        "adjacent_dry_pairs": 26,
+        "capacity_vwc": 0.374,
+        "local_recession": {
+          "lower_vwc": 0.0913562185478073,
+          "retained_per_day": 0.893,
+          "tau_days": 8.836365680080053
+        }
+      },
+      "effective_rain_fraction": 0.49,
+      "summer": {
+        "reference_demand_mm_day": 5.60636811963884,
+        "constant_retained_per_day": 0.929,
+        "demand_scaled_retained_per_day": 0.927
+      }
+    },
+    "63826": {
+      "spring": {
+        "available_vwc_days": 61,
+        "adjacent_dry_pairs": 25,
+        "capacity_vwc": 0.274,
+        "local_recession": {
+          "lower_vwc": 0.004333793103448405,
+          "retained_per_day": 0.942,
+          "tau_days": 16.736400439551485
+        }
+      },
+      "effective_rain_fraction": 0.37,
+      "summer": {
+        "reference_demand_mm_day": 6.06752226528989,
+        "constant_retained_per_day": 0.934,
+        "demand_scaled_retained_per_day": 0.934
+      }
+    },
+    "63828": {
+      "spring": {
+        "available_vwc_days": 61,
+        "adjacent_dry_pairs": 33,
+        "capacity_vwc": 0.128,
+        "local_recession": {
+          "lower_vwc": 0.0,
+          "retained_per_day": 0.939,
+          "tau_days": 15.888197985896545
+        }
+      },
+      "effective_rain_fraction": 0.25,
+      "summer": {
+        "reference_demand_mm_day": 6.166116251249989,
+        "constant_retained_per_day": 0.915,
+        "demand_scaled_retained_per_day": 0.913
+      }
+    },
+    "63829": {
+      "spring": {
+        "available_vwc_days": 61,
+        "adjacent_dry_pairs": 31,
+        "capacity_vwc": 0.211,
+        "local_recession": {
+          "lower_vwc": 0.037770885028949513,
+          "retained_per_day": 0.922,
+          "tau_days": 12.313746059647041
+        }
+      },
+      "effective_rain_fraction": 0.39,
+      "summer": {
+        "reference_demand_mm_day": 6.217208483781267,
+        "constant_retained_per_day": 0.855,
+        "demand_scaled_retained_per_day": 0.85
+      }
+    },
+    "63850": {
+      "spring": {
+        "available_vwc_days": 61,
+        "adjacent_dry_pairs": 24,
+        "capacity_vwc": 0.241,
+        "local_recession": {
+          "lower_vwc": 0.0006563926940637917,
+          "retained_per_day": 0.927,
+          "tau_days": 13.192313932381438
+        }
+      },
+      "effective_rain_fraction": 0.24,
+      "summer": {
+        "reference_demand_mm_day": 6.235505095211243,
+        "constant_retained_per_day": 0.913,
+        "demand_scaled_retained_per_day": 0.907
+      }
+    },
+    "63856": {
+      "spring": {
+        "available_vwc_days": 61,
+        "adjacent_dry_pairs": 26,
+        "capacity_vwc": 0.124,
+        "local_recession": {
+          "lower_vwc": 0.043,
+          "retained_per_day": 0.837,
+          "tau_days": 5.62014954246344
+        }
+      },
+      "effective_rain_fraction": 0.32,
+      "summer": {
+        "reference_demand_mm_day": 4.929546280934491,
+        "constant_retained_per_day": 0.778,
+        "demand_scaled_retained_per_day": 0.781
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "format": "paired-demographic-management",
+  "scenario": "../stand-classes.json",
+  "scenario_sha256": "c9b6e61ffcfd06105cde888659701005e7cfe5f3b6fb7fd94f44fc1d45bc66c5",
+  "management_plan": "thin-one-before-census.json",
+  "management_plan_sha256": "4ee0f3bc347e29173dd3c20ebcbac8bf031a39c33824c550273eb4710fa38250",
+  "fork_utc_s": 1718972100,
+  "observe_utc_s": [1718972100, 1718973000, 1718973900, 1718974800],
+  "demography_seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+}

@@ -1,0 +1,27 @@
+{
+  "protocol":"planting-plan",
+  "name":"Illustrative nurse row across a block boundary",
+  "site":{"name":"Dois Vizinhos weather grid","region":"BR-PR","latitude_deg":-25.6936,"longitude_deg":-53.1067,"elevation_m":500,"source":"Site of plan.json. Layout, sizes and rooting are assumptions."},
+  "weather":"weather.json",
+  "years":2,
+  "block_width_m":10,
+  "stock":{"height_m":0.4,"structural_mol_c":1.3,"source":"Illustrative stock from plan.json"},
+  "soils":{"clay":{"texture":"clay","depth_m":0.6,"source":"Illustrative shallow soil from plan.json"}},
+  "designs":{
+    "nurse":{"spacing_m":[10,10],"positions_m":[[9.5,5]],"species":["trema-micranthum"],"note":"Western neighbour near the boundary"},
+    "receivers":{"spacing_m":[8,10],"positions_m":[[0.5,5],[8.5,5]],"species":["cariniana-estrellensis"],"note":"Near and far from the nurse tree"}
+  },
+  "blocks":[{"name":"West","design":"nurse","soil":"clay"},{"name":"East","design":"receivers","soil":"clay"}],
+  "stated":{
+    "seed":2010,
+    "survival":[{"from_year":0,"to_year":2,"probability":1,"source":"Keep all trees for the layout comparison"}],
+    "roots":{"hole_depth_m":0.1,"metres_per_year":0.3,"source":"Illustrative establishment scenario"},
+    "light_pixels_per_block":10,
+    "sizes":{
+      "trema-micranthum":{"source":"Illustrative nurse tree, not a field measurement","points":[
+        {"months_after_planting":6,"height_m":3,"leaf_area_m2":9,"crown_area_m2":9},
+        {"months_after_planting":24,"height_m":5,"leaf_area_m2":20,"crown_area_m2":16}
+      ]}
+    }
+  }
+}

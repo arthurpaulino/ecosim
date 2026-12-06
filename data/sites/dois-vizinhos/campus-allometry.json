@@ -1,0 +1,11 @@
+{
+  "model": "chave-2014-agb",
+  "application_note": "Experimental transfer from forest-grown trees to six open-grown trees on a university campus.",
+  "wood_density": {
+    "Cariniana legalis": {
+      "basic_kg_m3": 474,
+      "source": "Santos (2016), Table 2. https://tede.ufrrj.br/jspui/bitstream/jspui/1793/2/2016%20-%20Pablo%20Vieira%20dos%20Santos.pdf",
+      "support": "Mean basic wood density of C. legalis at Iracemápolis, São Paulo. Oven-dry mass per saturated volume. Species mean transferred to the Paraná campus trees."
+    }
+  }
+}

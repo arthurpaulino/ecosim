@@ -1,0 +1,159 @@
+{
+  "model": "living-garden",
+  "step_seconds": 900,
+  "environment": {
+    "schema": 1,
+    "model": "synthetic-garden-environment",
+    "site": {
+      "latitude_deg": 52,
+      "longitude_deg": 0
+    },
+    "grid": {
+      "columns": 2,
+      "rows": 1,
+      "width_m": 2
+    },
+    "capacity_m": [
+      0.015,
+      0.015
+    ],
+    "initial_water_m": [
+      0.002,
+      0.002
+    ],
+    "forcing": [
+      {
+        "start": 1718928000,
+        "end": 1718929800,
+        "direct_normal_ppfd": 600,
+        "diffuse_horizontal_ppfd": 100,
+        "rain_m": 0.001,
+        "wind_east_m_s": 1,
+        "wind_north_m_s": -0.5
+      }
+    ]
+  },
+  "leaf_response": {
+    "quantum_yield_mol_co2_per_mol_photons": 0.04,
+    "gross_capacity_umol_co2_m2_s": 18,
+    "curvature": 0.75,
+    "dark_respiration_umol_co2_m2_s": 1
+  },
+  "leaf_m2_per_mol_structural_c": 0.6,
+  "water_m3_per_mol_gross_c": 0.012,
+  "growth_fraction": 0.65,
+  "plants": [],
+  "events": [],
+  "habitat_movement": {
+    "model": "habitat-movement",
+    "provenance": "Synthetic census occasions, habitat patches, directed corridor weights and external arrivals. No movement rates estimated from animal observations.",
+    "seed": 23,
+    "period_seconds": 900,
+    "patches": [
+      {
+        "id": 10,
+        "habitat": "woodland",
+        "west_m": 0,
+        "east_m": 2,
+        "south_m": 0,
+        "north_m": 2
+      },
+      {
+        "id": 20,
+        "habitat": "open edge",
+        "west_m": 2,
+        "east_m": 4,
+        "south_m": 0,
+        "north_m": 2
+      }
+    ],
+    "populations": [
+      {
+        "id": 1,
+        "taxon": "synthetic small mammal guild",
+        "rows": [
+          {
+            "patch": 10,
+            "initial": 100,
+            "routes": [
+              {
+                "destination": {
+                  "patch": 10
+                },
+                "weight": 7
+              },
+              {
+                "destination": {
+                  "patch": 20
+                },
+                "weight": 2
+              },
+              {
+                "destination": "outside",
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "patch": 20,
+            "initial": 0,
+            "routes": [
+              {
+                "destination": {
+                  "patch": 10
+                },
+                "weight": 1
+              },
+              {
+                "destination": {
+                  "patch": 20
+                },
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "taxon": "synthetic bird guild",
+        "rows": [
+          {
+            "patch": 10,
+            "initial": 0,
+            "routes": [
+              {
+                "destination": {
+                  "patch": 20
+                },
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "patch": 20,
+            "initial": 0,
+            "routes": [
+              {
+                "destination": {
+                  "patch": 10
+                },
+                "weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "immigration": [
+      {
+        "id": 1,
+        "population": 2,
+        "patch": 20,
+        "individuals": 3,
+        "at": 1718928900,
+        "source": "synthetic regional bird population"
+      }
+    ]
+  }
+}

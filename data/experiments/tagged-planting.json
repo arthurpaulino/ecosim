@@ -1,0 +1,11 @@
+{
+  "protocol": "planting-plan",
+  "plantings": [
+    {"at":1718928900,"template":1,"east_m":5,"north_m":3,"action":{
+      "kind":"transplant","root_zone":4,"record":{"source":"Synthetic planting sheet","tag":"001","taxon":"Synthetic street tree","measured_height_m":1.25}
+    }},
+    {"at":1718929800,"template":1,"east_m":7,"north_m":7,"action":{
+      "kind":"transplant","root_zone":2,"record":{"source":"Synthetic planting sheet","tag":"002"}
+    }}
+  ]
+}

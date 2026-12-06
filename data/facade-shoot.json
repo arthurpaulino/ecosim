@@ -1,0 +1,143 @@
+{
+  "model": "living-garden",
+  "step_seconds": 900,
+  "environment": {
+    "schema": 1,
+    "model": "synthetic-garden-environment",
+    "site": {
+      "latitude_deg": 52,
+      "longitude_deg": 0
+    },
+    "grid": {
+      "columns": 1,
+      "rows": 1,
+      "width_m": 10
+    },
+    "capacity_m": [
+      0.03
+    ],
+    "initial_water_m": [
+      0.01
+    ],
+    "forcing": [
+      {
+        "start": 1718928000,
+        "end": 1719187200,
+        "diffuse_horizontal_ppfd": 120,
+        "rain_m": 0,
+        "wind_east_m_s": 1,
+        "wind_north_m_s": -0.5,
+        "ppfd_timing": "held_horizontal",
+        "total_horizontal_ppfd": 120
+      }
+    ],
+    "geometry": {
+      "model": "site-beam-visibility",
+      "provenance": "Constructed west facade. Site ENU metres. Mirrored east facade in the matched test.",
+      "buildings": [
+        {
+          "min_enu_m": [
+            0,
+            -15,
+            0
+          ],
+          "max_enu_m": [
+            4,
+            25,
+            9
+          ]
+        }
+      ]
+    }
+  },
+  "leaf_response": {
+    "quantum_yield_mol_co2_per_mol_photons": 0.04,
+    "gross_capacity_umol_co2_m2_s": 18,
+    "curvature": 0.75,
+    "dark_respiration_umol_co2_m2_s": 1
+  },
+  "leaf_m2_per_mol_structural_c": 0.6,
+  "water_m3_per_mol_gross_c": 0.012,
+  "growth_fraction": 0.65,
+  "plants": [
+    {
+      "id": 1,
+      "form": "tree",
+      "east_m": 5,
+      "north_m": 5,
+      "height_m": 1.4,
+      "structural_mol_c": 1,
+      "reserve_mol_c": 0.12,
+      "woody_profile": 1
+    }
+  ],
+  "events": [],
+  "woody_architecture": {
+    "model": "woody-specimen-architecture",
+    "seed": 7,
+    "profiles": {
+      "1": {
+        "taxon": "Unidentified synthetic broadleaf",
+        "source": "Hand-authored synthetic geometry",
+        "support": "Illustrative woody structure; all coordinates and branch connections assumed.",
+        "exemplars": [
+          {
+            "label": "single leader",
+            "nodes": [
+              {
+                "parent": null,
+                "east_north_up_m": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "parent": 0,
+                "east_north_up_m": [
+                  0,
+                  0,
+                  0.6
+                ]
+              },
+              {
+                "parent": 1,
+                "east_north_up_m": [
+                  0,
+                  0,
+                  1.4
+                ]
+              },
+              {
+                "parent": 1,
+                "east_north_up_m": [
+                  -0.4,
+                  0.2,
+                  0.9
+                ]
+              },
+              {
+                "parent": 1,
+                "east_north_up_m": [
+                  0.3,
+                  -0.1,
+                  1
+                ]
+              }
+            ]
+          }
+        ],
+        "shoot_response": {
+          "model": "directional-shoot-growth",
+          "source": "Synthetic constant-light chamber and facade contrast. All response traits assumed for an engineering test.",
+          "life_stage": "synthetic young tree with extending leader",
+          "window_seconds": 86400,
+          "adequate_mean_ppfd_umol_m2_s": 100,
+          "maximum_lateral_per_vertical": 1,
+          "azimuth_sectors": 32,
+          "elevation_bands": 16
+        }
+      }
+    }
+  }
+}

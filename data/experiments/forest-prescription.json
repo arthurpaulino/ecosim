@@ -1,0 +1,13 @@
+{
+  "protocol": "forest-prescription",
+  "source": "Synthetic management allocation, marking two-year-old broadleaf cohorts on the western tract of the six-hectare example.",
+  "census_at": 1704067200,
+  "at": 1719792000,
+  "area_map": {
+    "grid": {"columns": 3, "rows": 2, "width_m": 100},
+    "rows": [[7, null, 8], [7, 8, 8]]
+  },
+  "area_codes": [7],
+  "taxa": {"Synthetic broadleaf class": {"min_years": 2, "max_years": 2}},
+  "fate": "export_whole_plants"
+}

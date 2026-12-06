@@ -1,0 +1,33 @@
+[package]
+name = "ecosim"
+version.workspace = true
+rust-version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "../../README.md"
+description = "Deterministic terrestrial ecosystem simulation engine for restoration planning, forestry, landscape architecture, and empirical ecology"
+keywords = ["ecology", "simulation", "forestry", "botany", "landscaping"]
+categories = ["science", "simulation"]
+
+[dependencies]
+serde = { version = "1.0.228", features = ["derive", "rc"] }
+serde_json = { version = "1.0.149", features = ["float_roundtrip", "raw_value"] }
+sha2 = "0.10.9"
+rayon = "1.12.0"
+thiserror = "2.0.18"
+tempfile = "3.27.0"
+chrono = { version = "0.4.44", default-features = false, features = ["std"] }
+miniz_oxide = "0.9.1"
+
+[build-dependencies]
+sha2 = "0.10.9"
+
+[[bench]]
+name = "living_forward"
+harness = false
+
+[[bench]]
+name = "timeline_seek"
+harness = false

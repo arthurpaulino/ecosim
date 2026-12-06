@@ -1,0 +1,181 @@
+{
+  "model": "living-garden",
+  "step_seconds": 900,
+  "environment": {
+    "schema": 1,
+    "model": "synthetic-garden-environment",
+    "site": {
+      "latitude_deg": 52,
+      "longitude_deg": 0
+    },
+    "grid": {
+      "columns": 5,
+      "rows": 5,
+      "width_m": 2
+    },
+    "wall": {
+      "west_m": 1,
+      "east_m": 9,
+      "north_m": 4,
+      "height_m": 3
+    },
+    "capacity_m": [
+      0.015,
+      0.015,
+      0.03,
+      0.03,
+      0.03,
+      0.015,
+      0.015,
+      0.03,
+      0.03,
+      0.03,
+      0.015,
+      0.015,
+      0.03,
+      0.03,
+      0.03,
+      0.015,
+      0.015,
+      0.03,
+      0.03,
+      0.03,
+      0.015,
+      0.015,
+      0.03,
+      0.03,
+      0.03
+    ],
+    "initial_water_m": [
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002,
+      0.002
+    ],
+    "forcing": [
+      {
+        "start": 1718928000,
+        "end": 1718931600,
+        "direct_normal_ppfd": 600,
+        "diffuse_horizontal_ppfd": 100,
+        "rain_m": 0,
+        "wind_east_m_s": 1,
+        "wind_north_m_s": -0.5
+      }
+    ]
+  },
+  "leaf_response": {
+    "quantum_yield_mol_co2_per_mol_photons": 0.04,
+    "gross_capacity_umol_co2_m2_s": 18,
+    "curvature": 0.75,
+    "dark_respiration_umol_co2_m2_s": 1
+  },
+  "leaf_m2_per_mol_structural_c": 0.6,
+  "water_m3_per_mol_gross_c": 0.012,
+  "growth_fraction": 0.65,
+  "plants": [],
+  "events": [],
+  "soil_profile": {
+    "surface_thickness_m": 0.2,
+    "lower": []
+  },
+  "physical_soil": {
+    "model": "physical-root-zones",
+    "zones": {
+      "1": {
+        "area": {
+          "west_m": 1,
+          "east_m": 3,
+          "south_m": 6,
+          "north_m": 8
+        },
+        "depth_m": 0.2
+      },
+      "2": {
+        "area": {
+          "west_m": 6,
+          "east_m": 8,
+          "south_m": 6,
+          "north_m": 8
+        },
+        "depth_m": 0.2
+      },
+      "3": {
+        "area": {
+          "west_m": 3.4000000000000004,
+          "east_m": 5.4,
+          "south_m": 2,
+          "north_m": 4
+        },
+        "depth_m": 0.2
+      },
+      "4": {
+        "area": {
+          "west_m": 4.4,
+          "east_m": 6.4,
+          "south_m": 2,
+          "north_m": 4
+        },
+        "depth_m": 0.2
+      },
+      "5": {
+        "area": {
+          "west_m": 6,
+          "east_m": 8,
+          "south_m": 2,
+          "north_m": 4
+        },
+        "depth_m": 0.2
+      },
+      "6": {
+        "area": {
+          "west_m": 2,
+          "east_m": 4,
+          "south_m": 0,
+          "north_m": 2
+        },
+        "depth_m": 0.2
+      }
+    },
+    "irrigation_areas": {
+      "1": {
+        "west_m": 4,
+        "east_m": 6,
+        "south_m": 2,
+        "north_m": 4
+      }
+    }
+  },
+  "nursery_stock": [
+    {
+      "id": 1,
+      "label": "Young tree",
+      "provenance": "Synthetic per-stem stock from data/physical-roots.json.",
+      "form": "tree",
+      "height_m": 1.4,
+      "structural_mol_c": 1,
+      "reserve_mol_c": 0.12
+    }
+  ]
+}

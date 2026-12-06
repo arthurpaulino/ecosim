@@ -1,0 +1,48 @@
+name: Rust
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+jobs:
+  headless:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo fmt --all --check
+      - run: cargo clippy --release --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --release --locked --workspace
+      - run: cargo test --release --locked --doc -p ecosim
+      - run: cargo bench --locked --no-run -p ecosim
+      - name: Run empirical validation suite
+        run: |
+          cargo run --release --locked -p nature -- validate --json > "$RUNNER_TEMP/validation.json"
+          cargo run --release --locked -p nature -- validate --markdown >> "$GITHUB_STEP_SUMMARY"
+      - name: Check headless dependency direction
+        run: |
+          cargo tree --locked -p nature --prefix none --format '{p}' > "$RUNNER_TEMP/nature-deps.txt"
+          if grep -Eq '^(godot|godot-core|ecosim-godot) v' "$RUNNER_TEMP/nature-deps.txt"; then exit 1; fi
+  viewer:
+    # The headless desktop workflows and their parity checks against the release CLI.
+    # Timed locally at 2 min 13 s with a warm target directory, 49 s of it compiling.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GODOT_VERSION: 4.7.2-stable
+      GODOT_SHA256: 8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the pinned Godot editor binary
+        run: |
+          name="Godot_v${GODOT_VERSION}_linux.x86_64"
+          curl --fail --location --silent --show-error --output "$RUNNER_TEMP/godot.zip" \
+            "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/${name}.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          echo "$GODOT_SHA256  $RUNNER_TEMP/godot/$name" | sha256sum --check --strict
+          chmod +x "$RUNNER_TEMP/godot/$name"
+          echo "GODOT_BIN=$RUNNER_TEMP/godot/$name" >> "$GITHUB_ENV"
+      - name: Run the headless viewer workflows
+        run: |
+          start=$(date +%s)
+          ./scripts/check-viewer.sh
+          echo "check-viewer.sh took $(( $(date +%s) - start )) s" >> "$GITHUB_STEP_SUMMARY"

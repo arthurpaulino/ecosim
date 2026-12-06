@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "EcoSim: Deterministic Biophysical Ecosystem Simulation Engine and Desktop Studio"
+message: "If you use EcoSim in scientific research, landscape modeling, or ecological restoration, please cite it using the metadata from this file."
+type: software
+version: "0.1.0"
+date-released: "2026-12-28"
+license: MIT
+repository-code: "https://github.com/arthurpaulino/ecosim"
+url: "https://github.com/arthurpaulino/ecosim"
+authors:
+  - family-names: "Paulino"
+    given-names: "Arthur"
+    email: "arthurleonardo.ap@gmail.com"
+abstract: >-
+  EcoSim is a deterministic terrestrial ecosystem simulation engine written in
+  pure Rust (`ecosim`) paired with a cross-platform Godot 4.7.2 desktop studio
+  and headless CLI (`nature`). It couples radiative transfer, hourly
+  water-energy physiology, layered soil hydrology, allometric and biomechanical
+  plant growth, nutrient cycling, demography, and management interventions
+  behind an audited multi-clock Process architecture with strict mass
+  conservation, cryptographic provenance hashing, and multi-biome empirical
+  validation.
+keywords:
+  - ecosystem simulation
+  - ecological restoration
+  - landscape architecture
+  - biophysical modeling
+  - functional-structural plant model
+  - rust
+  - godot
+  - reproducibility

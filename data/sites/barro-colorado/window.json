@@ -1,0 +1,4 @@
+{
+  "origin": {"epsg": 26717, "west_m": 625754, "south_m": 1011869},
+  "grid": {"columns": 1, "rows": 2, "width_m": 100}
+}

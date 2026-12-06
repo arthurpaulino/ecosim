@@ -1,0 +1,8 @@
+{
+  "protocol": "planting-plan",
+  "plantings": [
+    {"at": 1718928900, "template": 1, "east_m": 5, "north_m": 3, "action": {"kind": "transplant", "root_zone": 4}},
+    {"at": 1718928900, "template": 1, "east_m": 9, "north_m": 9, "action": {"kind": "sow", "count": 7, "mol_c_per_seed": 0.002}},
+    {"at": 1718929800, "template": 1, "east_m": 7, "north_m": 7, "action": {"kind": "transplant", "root_zone": 2}}
+  ]
+}

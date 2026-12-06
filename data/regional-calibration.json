@@ -1,0 +1,71 @@
+[
+  {
+    "region": "US-VT",
+    "capacity_umol_m2_s": 10.4,
+    "fertility": 0.804,
+    "trees": {
+      "development_plots": 100,
+      "held_out_plots": 100,
+      "first_year": 2008,
+      "last_year": 2025,
+      "held_out_rmse": 1.68,
+      "unit": "cm diameter change",
+      "source": "data/sites/fia-trees/PROVENANCE.md"
+    },
+    "stands": {
+      "development_plots": 144,
+      "held_out_plots": 149,
+      "first_year": 2008,
+      "last_year": 2025,
+      "held_out_rmse": 12.03,
+      "unit": "Mg C/ha change",
+      "source": "data/sites/fia-stands/PROVENANCE.md"
+    }
+  },
+  {
+    "region": "US-WV",
+    "capacity_umol_m2_s": 8.9,
+    "fertility": 0.819,
+    "trees": {
+      "development_plots": 100,
+      "held_out_plots": 100,
+      "first_year": 2009,
+      "last_year": 2025,
+      "held_out_rmse": 1.99,
+      "unit": "cm diameter change",
+      "source": "data/sites/fia-trees/PROVENANCE.md"
+    },
+    "stands": {
+      "development_plots": 134,
+      "held_out_plots": 161,
+      "first_year": 2009,
+      "last_year": 2025,
+      "held_out_rmse": 12.6,
+      "unit": "Mg C/ha change",
+      "source": "data/sites/fia-stands/PROVENANCE.md"
+    }
+  },
+  {
+    "region": "US-SC",
+    "capacity_umol_m2_s": 8.5,
+    "fertility": 0.587,
+    "trees": {
+      "development_plots": 100,
+      "held_out_plots": 100,
+      "first_year": 2002,
+      "last_year": 2025,
+      "held_out_rmse": 3.43,
+      "unit": "cm diameter change",
+      "source": "data/sites/fia-trees/PROVENANCE.md"
+    },
+    "stands": {
+      "development_plots": 292,
+      "held_out_plots": 308,
+      "first_year": 2002,
+      "last_year": 2025,
+      "held_out_rmse": 11.59,
+      "unit": "Mg C/ha change",
+      "source": "data/sites/fia-stands/PROVENANCE.md"
+    }
+  }
+]

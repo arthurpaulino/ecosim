@@ -1,0 +1,11 @@
+site,role,regime,latitude_deg,longitude_deg,elevation_m,canopy_height_m,utc_offset_h,scored_year
+AU-ASM,development,water_limited,-22.2828,133.2493,606,6.5,9,2014
+AU-Dry,development,water_limited,-15.2588,132.3706,175,12,9,2014
+US-SRM,development,water_limited,31.8214,-110.8661,1120,2.5,-7,2014
+US-Ton,development,water_limited,38.4309,-120.966,177,9.4,-8,2014
+US-Whs,held_out,water_limited,31.7438,-110.0522,1370,1,-7,2014
+AU-How,held_out,water_limited,-12.4943,131.1523,64,15,9,2014
+ES-LJu,held_out,water_limited,36.9266,-2.7521,1600,0.5,0,2013
+AU-DaS,held_out,water_limited,-14.1593,131.3881,53,16,9,2014
+AU-Wom,held_out,energy_limited,-37.4222,144.0944,705,25,10,2014
+GF-Guy,held_out,energy_limited,5.2788,-52.9249,48,35,-4,2014

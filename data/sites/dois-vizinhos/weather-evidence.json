@@ -1,0 +1,68 @@
+{
+  "station_id": "A843",
+  "station_name": "Dois Vizinhos",
+  "field_coordinates_deg": [
+    -25.69361111111111,
+    -53.10194444444445
+  ],
+  "field_elevation_range_m": [
+    495,
+    504
+  ],
+  "field_source": "https://doi.org/10.5902/1980509833351",
+  "station_id_source": "https://riut.utfpr.edu.br/jspui/bitstream/1/11199/1/DV_COZOO_2014_1_19.pdf#page=23",
+  "station_distance_reported_approx_m": 800,
+  "distance_support": "Distance from campus station to phenology study area at the same published farm coordinates",
+  "published_station_source": "https://doi.org/10.5902/1980509831766",
+  "published_station_locator": "Lubke, Corrêa and Filippi (2021), methods and section 3.1, printed values",
+  "published_station_months": {
+    "2013-06": {
+      "rain_total_mm": 525
+    },
+    "2013-07": {
+      "minimum_air_temperature_c": -1.8
+    }
+  },
+  "hourly_archives": [
+    "https://portal.inmet.gov.br/uploads/dadoshistoricos/2013.zip",
+    "https://portal.inmet.gov.br/uploads/dadoshistoricos/2014.zip"
+  ],
+  "archive_reuse": "Public archive downloads. Redistribution terms for raw members unverified. Raw members are external inputs.",
+  "candidate_evaluation": {
+    "dataset": "https://doi.org/10.5061/dryad.0p2ngf2gt",
+    "region": "Southern Costa Rica",
+    "unit": "Site, 0.25 ha treatment plot and planted species for survival counts",
+    "time": "Biennial censuses, 2010 through 2024",
+    "target": "Survival of planted trees in applied nucleation and plantation treatments",
+    "split": "Reserve entire sites with both treatments and all years together before fitting",
+    "status": "Candidate for independent management and survival evaluation. Species, weather, denominator, replanting and site attrition must be reconciled before scoring.",
+    "exposure": "Dataset description and methods reviewed. Outcome records were not used to fit or score the engine.",
+    "file": "planted_tree_survival.csv",
+    "numerator": "trees_survived",
+    "denominator": "trees_planted"
+  },
+  "hourly_variable_definitions": "https://portal.inmet.gov.br/glossario/tempo",
+  "candidate_trema_evaluation": {
+    "site": "Estação Experimental João José Galhardo, Paraguaçu Paulista, São Paulo, Brazil",
+    "source": "https://www.infraestruturameioambiente.sp.gov.br/institutoflorestal/wp-content/uploads/sites/234/2004/01/IF-c23.pdf",
+    "target": "Trema height, crown diameter and survival three years after planting",
+    "unit": "Mixed-species planting plot within randomized block; three spacing treatments, seven replicates per spacing",
+    "status": "Geographically separate same-species candidate. Check planting dates, available aggregation levels, stock sizes, weather and raw plot access before freezing a quantitative protocol.",
+    "exposure": "Methods and public qualitative findings reviewed; no numeric outcomes used for fitting or scoring."
+  },
+  "published_daylight": {
+    "source": "https://periodicos.ufsm.br/cienciaflorestal/article/download/31766/html?inline=1",
+    "locator": "Section 3.1, Figure 1A, astronomical day length, January 2013 to December 2014",
+    "second_half_month_hours": [
+      {
+        "month": 6,
+        "hours": 10.8
+      },
+      {
+        "month": 12,
+        "hours": 13.56
+      }
+    ],
+    "comparison_support": "The source gives one second-half-month mean per seasonal extreme without specifying daily weights or a horizon convention. Use days 16 through month end in both study years at the published plot coordinates."
+  }
+}

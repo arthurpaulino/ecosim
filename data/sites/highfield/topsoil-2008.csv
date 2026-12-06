@@ -1,0 +1,4 @@
+sample_year,treatment,top_m,bottom_m,soc_Mg_C_ha,total_N_Mg_N_ha
+2008,grass,0,0.15,58,5.8
+2008,arable,0,0.15,30,3.3
+2008,fallow,0,0.15,17,2.0

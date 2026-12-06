@@ -1,0 +1,11 @@
+{
+  "source": "https://www.esalq.usp.br/lcb/lerf/divulgacao/recomendados/artigos/pizo2010.pdf#page=5",
+  "table": "Pizo and dos Santos (2011), Table 1. Row proportions printed to two decimal places, stored in hundredths. Total row covers near and far isolated trees combined and is omitted.",
+  "destinations": ["forest fragment", "live fence", "isolated tree", "pasture"],
+  "origins": [
+    {"origin":"forest fragment","flights":101,"hundredths":[83,0,6,11]},
+    {"origin":"live fence","flights":132,"hundredths":[7,90,3,0]},
+    {"origin":"isolated tree <20 m","flights":121,"hundredths":[74,19,5,2]},
+    {"origin":"isolated tree >70 m","flights":89,"hundredths":[17,6,56,21]}
+  ]
+}

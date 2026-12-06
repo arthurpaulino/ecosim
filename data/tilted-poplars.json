@@ -1,0 +1,109 @@
+{
+  "model": "living-garden",
+  "step_seconds": 21600,
+  "environment": {
+    "schema": 1,
+    "model": "synthetic-garden-environment",
+    "site": {
+      "latitude_deg": 52,
+      "longitude_deg": 0
+    },
+    "grid": {
+      "columns": 1,
+      "rows": 1,
+      "width_m": 10
+    },
+    "capacity_m": [
+      0.03
+    ],
+    "initial_water_m": [
+      0.025
+    ],
+    "forcing": [
+      {
+        "start": 1718928000,
+        "end": 1734480000,
+        "diffuse_horizontal_ppfd": 120,
+        "rain_m": 0,
+        "wind_east_m_s": 1,
+        "wind_north_m_s": -0.5,
+        "ppfd_timing": "held_horizontal",
+        "total_horizontal_ppfd": 120
+      }
+    ]
+  },
+  "leaf_response": {
+    "quantum_yield_mol_co2_per_mol_photons": 0.04,
+    "gross_capacity_umol_co2_m2_s": 18,
+    "curvature": 0.75,
+    "dark_respiration_umol_co2_m2_s": 1
+  },
+  "leaf_m2_per_mol_structural_c": 0.6,
+  "water_m3_per_mol_gross_c": 0.012,
+  "growth_fraction": 0.001,
+  "plants": [
+    {
+      "id": 1,
+      "form": "tree",
+      "east_m": 3,
+      "north_m": 5,
+      "height_m": 0.28670321550114714,
+      "structural_mol_c": 1,
+      "reserve_mol_c": 0.12,
+      "woody_profile": 1
+    },
+    {
+      "id": 2,
+      "form": "tree",
+      "east_m": 7,
+      "north_m": 5,
+      "height_m": 0.24574561328669753,
+      "structural_mol_c": 1,
+      "reserve_mol_c": 0.12,
+      "woody_profile": 1
+    }
+  ],
+  "events": [],
+  "woody_architecture": {
+    "model": "woody-specimen-architecture",
+    "seed": 7,
+    "profiles": {
+      "1": {
+        "taxon": "Populus tremula × alba cv. 717 1B4",
+        "source": "https://doi.org/10.1371/journal.pone.0209973",
+        "support": "Coutand et al. (2019), isotropic chamber, 35-degree tilt, radially growing zone. Two opening lengths from Table 1. Straight starting axes idealize the photographed stems. Chamber carbon and water conditions are synthetic.",
+        "exemplars": [
+          {
+            "label": "initially straight tilted radial zone",
+            "nodes": [
+              {
+                "parent": null,
+                "east_north_up_m": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "parent": 0,
+                "east_north_up_m": [
+                  0.573576436351046,
+                  0,
+                  0.8191520442889918
+                ]
+              }
+            ]
+          }
+        ],
+        "radial_response": {
+          "model": "radial-stem-posture",
+          "source": "https://doi.org/10.1371/journal.pone.0209973.t001",
+          "life_stage": "Actively radially growing juvenile poplar, rates from seedling 1 under isotropic light; applied unchanged to seedling 2.",
+          "gravitropic_per_m_s": 0.0000058484,
+          "curvature_relaxation_per_s": 8.5109e-7,
+          "segments": 32
+        }
+      }
+    }
+  }
+}

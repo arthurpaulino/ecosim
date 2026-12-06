@@ -1,0 +1,10 @@
+{
+  "study": "Martarello, Gruchowski-Woitowicz and Agostini (2021)",
+  "paper": "https://doi.org/10.1007/s13744-020-00846-y",
+  "counts_source": "https://repositorio.ufscar.br/server/api/core/bitstreams/b079ec18-ac5e-46fd-9ce0-d0d8da971e90/content#page=42",
+  "endpoint": "Number of treated flowers that formed fruits. The preceding dissertation and the publication share the same treatment totals and count as one investigation.",
+  "rows": [
+    {"area":"Area 1","treatment":"manual_cross","flowers":19,"fruits":15},
+    {"area":"Area 2","treatment":"manual_cross","flowers":18,"fruits":14}
+  ]
+}

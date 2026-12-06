@@ -1,0 +1,97 @@
+{
+  "protocol": "planting-plan",
+  "name": "Restoration planting at Dois Vizinhos, Paraná",
+  "site": {
+    "name": "the UTFPR restoration planting, Dois Vizinhos, Paraná",
+    "latitude_deg": -25.6936,
+    "longitude_deg": -53.1019,
+    "elevation_m": 500,
+    "source": "Stolarski et al. (2018), doi:10.5902/1980509833351: 25°41'37\" S, 53°06'07\" W, 495 to 504 m; planted in December 2010 at 3 × 2 m with seedlings 30 to 50 cm tall; Cfa climate with no dry season, mean annual rain 1,953 mm, frost at least every second year."
+  },
+  "weather": "weather.json",
+  "years": 10,
+  "block_width_m": 18,
+  "stock": {
+    "height_m": 0.4,
+    "structural_mol_c": 1.3,
+    "source": "Height is the middle of the 30 to 50 cm the planting used. Carbon is assumed: the 1 mol C per 0.3 m of the project's seedling fixture, scaled by height."
+  },
+  "soils": {
+    "deep clay": {
+      "texture": "clay",
+      "depth_m": 2.0,
+      "source": "Stolarski et al. (2018) give the region's main soil as a dystroferric Red Latosol, a deep clay. Plant-available water is the FAO-56 preset for clay. The depth roots can use is assumed."
+    },
+    "shallow clay": {
+      "texture": "clay",
+      "depth_m": 0.6,
+      "source": "A contrast added by the plan, not a soil reported at the site: the same clay over rock at 0.6 m."
+    }
+  },
+  "designs": {
+    "mixed": {
+      "spacing_m": [3, 2],
+      "species": [
+        "trema-micranthum", "cariniana-estrellensis", "heliocarpus-americanus", "cabralea-canjerana",
+        "cecropia-pachystachya", "trichilia-elegans", "trema-micranthum", "dahlstedtia-muehlbergiana",
+        "heliocarpus-americanus", "cariniana-estrellensis", "cecropia-pachystachya", "cabralea-canjerana",
+        "trema-micranthum", "trichilia-elegans", "heliocarpus-americanus", "dahlstedtia-muehlbergiana",
+        "cecropia-pachystachya", "cariniana-estrellensis", "trema-micranthum", "cabralea-canjerana",
+        "heliocarpus-americanus", "trichilia-elegans", "cecropia-pachystachya", "dahlstedtia-muehlbergiana"
+      ],
+      "note": "Three fast pioneers alternating with four slower species, at the spacing the planting used. The grouping is the plan's."
+    },
+    "mixed, wide": {
+      "spacing_m": [3, 3],
+      "species": [
+        "trema-micranthum", "cariniana-estrellensis", "heliocarpus-americanus", "cabralea-canjerana",
+        "cecropia-pachystachya", "trichilia-elegans", "trema-micranthum", "dahlstedtia-muehlbergiana",
+        "heliocarpus-americanus", "cariniana-estrellensis", "cecropia-pachystachya", "cabralea-canjerana",
+        "trema-micranthum", "trichilia-elegans", "heliocarpus-americanus", "dahlstedtia-muehlbergiana",
+        "cecropia-pachystachya", "cariniana-estrellensis", "trema-micranthum", "cabralea-canjerana",
+        "heliocarpus-americanus", "trichilia-elegans", "cecropia-pachystachya", "dahlstedtia-muehlbergiana"
+      ],
+      "note": "The same mix with two thirds of the trees."
+    },
+    "pioneers only": {
+      "spacing_m": [3, 2],
+      "species": ["trema-micranthum", "heliocarpus-americanus", "cecropia-pachystachya"],
+      "note": "The three fast pioneers alone."
+    }
+  },
+  "blocks": [
+    { "name": "Mixed, deep soil", "design": "mixed", "soil": "deep clay" },
+    { "name": "Mixed, shallow soil", "design": "mixed", "soil": "shallow clay" },
+    { "name": "Mixed and wide, deep soil", "design": "mixed, wide", "soil": "deep clay" },
+    { "name": "Mixed and wide, shallow soil", "design": "mixed, wide", "soil": "shallow clay" },
+    { "name": "Pioneers only, deep soil", "design": "pioneers only", "soil": "deep clay" },
+    { "name": "Pioneers only, shallow soil", "design": "pioneers only", "soil": "shallow clay" }
+  ],
+  "stated": {
+    "seed": 2010,
+    "survival": [
+      {
+        "from_year": 0,
+        "to_year": 1,
+        "probability": 0.86,
+        "source": "Gerber et al. (2023), doi:10.1590/0103-8478cr20220066, Table 1: 86.1% of Trema micrantha alive at 12 months in this planting, which was replanted during that year. The plan applies it to every species because it has no rate for the others."
+      }
+    ]
+  },
+  "references": [
+    {
+      "species": "trema-micranthum",
+      "source": "Stolarski et al. (2018), Table 2: mean total height of the Trema micrantha of the planting.",
+      "note": "Not a score: these means were seen before the run, and the planting had 70 species, fertilizer, weeding and frost that the run does not.",
+      "mean_height_m": [
+        { "months_after_planting": 6, "value": 1.53 },
+        { "months_after_planting": 12, "value": 0.82 },
+        { "months_after_planting": 18, "value": 3.08 },
+        { "months_after_planting": 24, "value": 3.91 },
+        { "months_after_planting": 30, "value": 4.65 },
+        { "months_after_planting": 36, "value": 4.21 },
+        { "months_after_planting": 42, "value": 5.95 }
+      ]
+    }
+  ]
+}

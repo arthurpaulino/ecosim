@@ -1,0 +1,16 @@
+[
+  {
+    "at": 1718973000,
+    "sequence": 20,
+    "action": {
+      "kind": "establish",
+      "lot": 42,
+      "seedling": {
+        "id": 3,
+        "height_m": 0.025,
+        "structural_mol_c": 0.0007,
+        "roots": [{"east_cells": 0, "north_cells": 0, "layer": 0, "parts": 1}]
+      }
+    }
+  }
+]

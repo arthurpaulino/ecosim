@@ -1,0 +1,5 @@
+LandisData Ecoregions
+>> Synthetic classification of the six-hectare planting example
+yes 0 Terrace "Southern planting terrace"
+yes 3 Ridge "Northern forest ridge"
+no 9 Pond "Outside the forest inventory"

@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://world.gd" id="1"]
+[ext_resource type="Script" path="res://plot_3d.gd" id="2"]
+
+[node name="World" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Plot3D" type="SubViewportContainer" parent="."]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+stretch = true
+script = ExtResource("2")
+
+[node name="View" type="SubViewport" parent="Plot3D"]
+own_world_3d = true
+gui_disable_input = true
+render_target_update_mode = 4

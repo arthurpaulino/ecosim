@@ -1,0 +1,15 @@
+{
+  "study": "Lisa C. Hardin (1987), Florida International University MSc thesis. South Florida, April–July 1986.",
+  "source": "https://digitalcommons.fiu.edu/nanna/record/12806/files/FI15101799pdf.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0",
+  "endpoint": "Initial fruit set assessed 5–7 days after manual treatment. Open flowers could receive additional pollen.",
+  "external_cross_source": "Mixed dehisced anthers collected in a separate field, applied the same afternoon (Hardin 1987, printed p. 24).",
+  "projection": "Printed Table 1, p. 45, treatments II–V. The numerator is the unique whole-fruit count consistent with each site denominator and displayed percentage. Counts summed across sites agree with the treatment totals in Table 2. F, B and W are the author's site codes.",
+  "pairs": [
+    {"site":"F","aftercare":"bagged","selfed":{"fruits":0,"flowers":14},"crossed":{"fruits":12,"flowers":12}},
+    {"site":"B","aftercare":"bagged","selfed":{"fruits":0,"flowers":16},"crossed":{"fruits":15,"flowers":17}},
+    {"site":"W","aftercare":"bagged","selfed":{"fruits":0,"flowers":15},"crossed":{"fruits":14,"flowers":18}},
+    {"site":"F","aftercare":"open","selfed":{"fruits":0,"flowers":13},"crossed":{"fruits":10,"flowers":14}},
+    {"site":"B","aftercare":"open","selfed":{"fruits":1,"flowers":16},"crossed":{"fruits":9,"flowers":13}},
+    {"site":"W","aftercare":"open","selfed":{"fruits":0,"flowers":17},"crossed":{"fruits":15,"flowers":18}}
+  ]
+}

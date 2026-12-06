@@ -1,0 +1,23 @@
+{
+  "model":"plant-demography",
+  "seed":19,
+  "censuses":[
+    {"id":1,"start":1704067200,"at":1704088800,"members":[100],"survival":0.5,
+     "provenance":"Synthetic half-survival interval for the southwest broadleaf class."}
+  ],
+  "crops":[
+    {"lot":300,"at":1704088800,"mother":100,"seed_taxon":"Synthetic broadleaf class",
+     "max_seeds_per_stem":2,"max_seeds":1000,"mol_c_per_seed":0.001,"mg_n_per_seed":0,
+     "construction_yield":0.8,"reserve_fraction":0.75,
+     "landings":[{"lot":301,"east_offset_m":100,"north_offset_m":100,"weight":1}],
+     "provenance":"Synthetic class-level seed supply and one landing point in the initially bare forest cell. All surviving stems share the same potential."},
+    {"lot":302,"at":1719792000,"mother":100,"seed_taxon":"Synthetic broadleaf class",
+     "max_seeds_per_stem":2,"max_seeds":1000,"mol_c_per_seed":0.001,"mg_n_per_seed":0,
+     "construction_yield":0.8,"reserve_fraction":0.75,"provenance":"Repeat the same synthetic crop limits in July to examine reserve availability."}
+  ],
+  "recruitment":[
+    {"at":1704099600,"lot":301,"class_opportunities":400,"seedling":{"id":500,"height_m":0.02,"structural_mol_c":0.00075,
+     "roots":[{"east_cells":0,"north_cells":0,"layer":0,"parts":1}]},
+     "establishment_probability":0.25,"failure":"to_litter","provenance":"Synthetic equivalent establishment opportunities in the receiving cell. Surviving seedlings share one size class and the same exposure."}
+  ]
+}

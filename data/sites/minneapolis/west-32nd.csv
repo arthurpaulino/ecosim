@@ -1,0 +1,5 @@
+plant_id,stock_id,tag,taxon,latitude_deg,longitude_deg,height_m,dbh_cm,assigned_root_zone
+16319,9000,16319,Ginkgo biloba 'The President',44.94499272,-93.32054039,,,8000
+16366,9000,16366,Ginkgo biloba 'The President',44.94498996,-93.3201047,,,8000
+16367,9000,16367,Ginkgo biloba 'The President',44.94499005,-93.32026477,,,8000
+16368,9000,16368,Ginkgo biloba 'The President',44.94499361,-93.32040553,,,8000

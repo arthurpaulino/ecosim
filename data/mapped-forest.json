@@ -1,0 +1,192 @@
+{
+  "model": "living-garden",
+  "step_seconds": 10800,
+  "environment": {
+    "schema": 1,
+    "model": "synthetic-garden-environment",
+    "site": {
+      "latitude_deg": -26,
+      "longitude_deg": -53
+    },
+    "grid": {
+      "columns": 3,
+      "rows": 2,
+      "width_m": 100
+    },
+    "capacity_m": [
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01
+    ],
+    "initial_water_m": [
+      0.001,
+      0.001,
+      0.001,
+      0.001,
+      0.001,
+      0.001
+    ],
+    "forcing": [
+      {
+        "start": 1704067200,
+        "end": 1735689600,
+        "direct_normal_ppfd": 700,
+        "diffuse_horizontal_ppfd": 120,
+        "rain_m": 1.2,
+        "wind_east_m_s": 1,
+        "wind_north_m_s": -0.5
+      }
+    ]
+  },
+  "leaf_response": {
+    "quantum_yield_mol_co2_per_mol_photons": 0.04,
+    "gross_capacity_umol_co2_m2_s": 18,
+    "curvature": 0.75,
+    "dark_respiration_umol_co2_m2_s": 1
+  },
+  "water_m3_per_mol_gross_c": 0.012,
+  "growth_fraction": 0.65,
+  "plants": [],
+  "events": [],
+  "soil_profile": {
+    "surface_thickness_m": 0.1,
+    "lower": [
+      {
+        "thickness_m": 0.3,
+        "capacity_m": [
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.02
+        ],
+        "initial_water_m": [
+          0.004,
+          0.004,
+          0.004,
+          0.004,
+          0.004,
+          0.004
+        ]
+      }
+    ]
+  },
+  "canopy_model": "horizontal-canopy",
+  "organ_allocation": {
+    "initial": {
+      "leaf_fraction": 0.25,
+      "root_fraction": 0.25
+    },
+    "growth": {
+      "leaf_fraction": 0.25,
+      "root_fraction": 0.5
+    },
+    "leaf_m2_per_mol_leaf_c": 2,
+    "one_sided_leaf_m2_per_crown_m2": 2,
+    "wood_maintenance_per_day": 0.02,
+    "root_maintenance_per_day": 0.04,
+    "construction_yield": 0.75
+  },
+  "nursery_stock": [
+    {
+      "id": 1,
+      "label": "Synthetic broadleaf class",
+      "provenance": "Synthetic per-stem stocks from data/stand-classes.json, with roots in the local surface store.",
+      "form": "tree",
+      "height_m": 1.4,
+      "structural_mol_c": 1,
+      "reserve_mol_c": 0.12,
+      "roots": [
+        {
+          "east_cells": 0,
+          "north_cells": 0,
+          "layer": 0,
+          "parts": 1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Synthetic palm class",
+      "provenance": "Synthetic per-stem stocks from data/stand-classes.json, with roots in the local surface store.",
+      "form": "palm",
+      "height_m": 1.2,
+      "structural_mol_c": 1,
+      "reserve_mol_c": 0.12,
+      "roots": [
+        {
+          "east_cells": 0,
+          "north_cells": 0,
+          "layer": 0,
+          "parts": 1
+        }
+      ]
+    }
+  ],
+  "opening_communities": {
+    "model": "opening-communities",
+    "source": "Synthetic six-hectare layout to verify forest initialization, orientation and harvest accounting. Stocking and establishment dates are design inputs.",
+    "grid": {
+      "columns": 3,
+      "rows": 2,
+      "width_m": 100
+    },
+    "first_plant_id": 100,
+    "rows_north_to_south": [
+      [
+        20,
+        0,
+        20
+      ],
+      [
+        10,
+        10,
+        20
+      ]
+    ],
+    "communities": [
+      {
+        "code": 0,
+        "cohorts": []
+      },
+      {
+        "code": 10,
+        "cohorts": [
+          {
+            "stock_id": 1,
+            "taxon": "Synthetic broadleaf class",
+            "established_at": 1640995200,
+            "stems_per_cell": 400
+          },
+          {
+            "stock_id": 2,
+            "taxon": "Synthetic palm class",
+            "established_at": 1672531200,
+            "stems_per_cell": 100
+          }
+        ]
+      },
+      {
+        "code": 20,
+        "cohorts": [
+          {
+            "stock_id": 1,
+            "taxon": "Synthetic broadleaf class",
+            "established_at": 1609459200,
+            "stems_per_cell": 120
+          },
+          {
+            "stock_id": 1,
+            "taxon": "Synthetic broadleaf class",
+            "established_at": 1672531200,
+            "stems_per_cell": 80
+          }
+        ]
+      }
+    ]
+  }
+}
